@@ -1,0 +1,2883 @@
+:root {
+  --cream: #fcf6ea;
+  --cream-alt: #f4ebd8;
+  --warm: #f5e6d3;
+  --surface: #fffdf8;
+  --border: #dfd0b8;
+  --border-strong: #c8b292;
+  --ink: #342314;
+  --ink-muted: #685544;
+  --wood: #6e4726;
+  --wood-dark: #4a2f19;
+  --grass: #5a9336;
+  --grass-dark: #467827;
+  --grass-soft: rgba(90, 147, 54, 0.13);
+  --sky: #569bd5;
+  --shadow-sm: 0 4px 14px rgba(74, 47, 25, 0.07);
+  --shadow-md: 0 12px 28px rgba(74, 47, 25, 0.11);
+  --shadow-lg: 0 22px 46px rgba(74, 47, 25, 0.18);
+  --radius: 14px;
+  --font-mc-display: "Pixelify Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-pixel: "Silkscreen", "Courier New", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+.mc-container {
+  width: min(1160px, 100% - 40px);
+  margin-inline: auto;
+}
+
+.mc-main {
+  position: relative;
+}
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+.mc-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(252, 246, 234, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--border);
+}
+
+.mc-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 68px;
+}
+
+.mc-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  color: var(--wood-dark);
+}
+
+.mc-nav__block {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(74, 47, 25, 0.2));
+}
+
+.mc-nav__title {
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.mc-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mc-nav__link {
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.mc-nav__link:hover {
+  background: var(--grass-soft);
+  color: var(--grass-dark);
+}
+
+.mc-nav__dev-link {
+  margin-left: 6px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px dashed var(--border-strong);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--wood);
+  background: var(--warm);
+}
+
+.mc-nav__dev-link:hover {
+  border-color: var(--grass);
+  color: var(--grass-dark);
+}
+
+.mc-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mc-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, transform 0.15s ease;
+}
+
+.mc-lang-btn:hover {
+  border-color: var(--grass);
+  transform: translateY(-1px);
+}
+
+.mc-lang-btn .is-active {
+  color: var(--grass-dark);
+  font-weight: 700;
+}
+
+.mc-lang-sep {
+  opacity: 0.4;
+}
+
+.mc-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  border-radius: 9px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.mc-burger span {
+  display: block;
+  height: 2px;
+  background: var(--wood-dark);
+  border-radius: 2px;
+}
+
+/* =========================================================
+   HERO — FULL-BLEED 100% WIDTH ANIMATED GIF (540x286, NO CROPPING)
+   ========================================================= */
+.mc-hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  overflow-x: clip;
+  border-bottom: 3px solid var(--border);
+  background: var(--cream);
+}
+
+/* Single overlapping grid cell: Hero naturally follows exact 540:286 GIF height (or content height if taller) */
+.hero-background {
+  grid-area: 1 / 1;
+  position: relative;
+  width: 100%;
+  z-index: 0;
+  pointer-events: none;
+  align-self: start;
+}
+
+.hero-background-gif {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+
+.hero-background-gif--poster {
+  opacity: 1;
+}
+
+.hero-background-gif--anim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 380ms ease-out;
+}
+
+.hero-background-gif--anim.is-ready {
+  opacity: 1;
+}
+
+/* Gentle translucent cream gradient preserves full sunset GIF visibility while keeping left copy legible */
+.hero-background-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      92deg,
+      rgba(252, 246, 234, 0.72) 0%,
+      rgba(252, 246, 234, 0.44) 34%,
+      rgba(252, 246, 234, 0.1) 58%,
+      transparent 78%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(252, 246, 234, 0.14) 0%,
+      transparent 16%,
+      transparent 82%,
+      rgba(252, 246, 234, 0.78) 100%
+    );
+}
+
+.hero-content {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0 0 44px;
+}
+
+/* Minecraft Inventory / Crafting-inspired Editorial Hero Panel */
+.mc-hero__copy {
+  position: relative;
+  overflow: visible;
+  margin-top: clamp(46px, 6vh, 68px);
+  padding: 32px 30px 28px;
+  border-radius: 6px;
+  background: rgba(252, 246, 234, 0.88);
+  backdrop-filter: blur(6px);
+  border: 3px solid #5b3a1e;
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 255, 255, 0.72),
+    inset -3px -3px 0 rgba(110, 71, 38, 0.22),
+    0 6px 0 rgba(58, 34, 15, 0.34),
+    0 14px 28px rgba(52, 35, 20, 0.16);
+}
+
+/* CSS-only Minecraft Grass Terrain Trim along panel top */
+.mc-hero__copy::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  border-radius: 3px 3px 0 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #5a9336 0 14px,
+    #72b63f 14px 24px,
+    #467827 24px 36px
+  );
+  border-bottom: 2px solid #7d4f27;
+  pointer-events: none;
+}
+
+/* Subtle bottom-right voxel corner pin */
+.mc-hero__copy::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  width: 6px;
+  height: 6px;
+  background: var(--grass);
+  opacity: 0.45;
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+@keyframes mc-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -7px, 0); }
+}
+
+.mc-hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(290px, 0.85fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.mc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 2px solid #8c6a47;
+  background: rgba(244, 235, 216, 0.94);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--wood);
+  box-shadow: inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.65);
+}
+
+.mc-eyebrow__icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.mc-hero__title {
+  margin: 16px 0 10px;
+  font-family: var(--font-mc-display);
+  font-size: clamp(1.95rem, 4.1vw, 3.45rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  color: var(--wood-dark);
+  text-shadow: 2px 2px 0 rgba(74, 47, 25, 0.14);
+}
+
+.mc-hero__accent {
+  color: var(--grass-dark);
+}
+
+.mc-hero__subtitle {
+  margin: 0 0 12px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--wood);
+}
+
+.mc-hero__lead {
+  margin: 0 0 22px;
+  max-width: 560px;
+  font-size: 0.99rem;
+  color: var(--ink-muted);
+}
+
+.mc-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.mc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.16s ease;
+}
+
+.mc-btn:hover {
+  transform: translateY(-2px);
+}
+
+.mc-btn:active {
+  transform: translateY(2px);
+}
+
+.mc-btn--primary {
+  background: var(--grass);
+  color: #fff;
+  border-color: var(--grass-dark);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.28),
+    0 4px 0 #345c1c,
+    var(--shadow-sm);
+}
+
+.mc-btn--primary:hover {
+  background: var(--grass-dark);
+}
+
+.mc-btn--primary:active {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+    0 2px 0 #345c1c;
+}
+
+.mc-btn--secondary {
+  background: var(--surface);
+  color: var(--wood-dark);
+  border-color: #7c5b3b;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    0 4px 0 #8c6a47,
+    var(--shadow-sm);
+}
+
+.mc-btn--secondary:hover {
+  border-color: var(--wood-dark);
+  background: var(--cream);
+}
+
+.mc-btn--secondary:active {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    0 2px 0 #8c6a47;
+}
+
+/* Minecraft Inventory-style recessed stat slots */
+.mc-hero__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mc-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  background: rgba(244, 235, 216, 0.94);
+  border: 2px solid #8c6a47;
+  border-radius: 4px;
+  box-shadow:
+    inset 2px 2px 0 rgba(74, 47, 25, 0.14),
+    inset -2px -2px 0 rgba(255, 255, 255, 0.55);
+}
+
+.mc-stat__value {
+  font-family: var(--font-pixel);
+  font-size: 1.2rem;
+  color: var(--wood-dark);
+  line-height: 1.2;
+}
+
+.mc-stat__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  line-height: 1.25;
+}
+
+.mc-stat__divider {
+  display: none;
+}
+
+/* =========================================================
+   INTERACTIVE PHYSICALLY-CONNECTED MINECRAFT LANYARD
+   ========================================================= */
+.mc-hero__card-col {
+  align-self: start;
+  display: flex;
+  justify-content: center;
+}
+
+.mc-lanyard-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0;
+}
+
+.mc-lanyard-stage {
+  position: relative;
+  overflow: visible;
+  user-select: none;
+}
+
+.mc-lanyard-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.mc-lanyard-svg--back {
+  z-index: 1;
+}
+
+.mc-lanyard-svg--front {
+  z-index: 3;
+}
+
+.mc-idcard {
+  position: absolute;
+  z-index: 2;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+  filter: drop-shadow(0 20px 30px rgba(74, 47, 25, 0.28));
+}
+
+.mc-idcard.is-dragging {
+  cursor: grabbing;
+  filter: drop-shadow(0 28px 40px rgba(74, 47, 25, 0.34));
+}
+
+.mc-idcard-frame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.mc-idcard-photo {
+  position: absolute;
+  z-index: 3;
+  top: 19.1%;
+  left: 25.9%;
+  width: 48.6%;
+  height: 30.8%;
+  border-radius: 7px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #3b3937 0%, #2b2a29 100%);
+  box-shadow: inset 0 2px 6px rgba(24, 16, 8, 0.35);
+  pointer-events: none;
+  transition: box-shadow 420ms ease-in-out;
+}
+
+.mc-idcard-photo.is-minecraft {
+  box-shadow:
+    inset 0 0 0 2px rgba(124, 194, 66, 0.55),
+    inset 0 2px 8px rgba(24, 16, 8, 0.32);
+}
+
+.mc-idcard-photo__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  will-change: opacity;
+  transition: opacity 440ms cubic-bezier(0.4, 0, 0.2, 1), filter 440ms ease-in-out;
+}
+
+.mc-idcard-photo__img--original {
+  object-position: 47% 22%;
+  opacity: 1;
+}
+
+.mc-idcard-photo__img--minecraft {
+  object-position: 50% 4%;
+  opacity: 0;
+}
+
+.mc-idcard-photo.is-minecraft .mc-idcard-photo__img--original {
+  opacity: 0;
+}
+
+.mc-idcard-photo.is-minecraft .mc-idcard-photo__img--minecraft {
+  opacity: 1;
+  filter: brightness(1.03);
+}
+
+.mc-idcard-slot {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--wood-dark);
+}
+
+.mc-idcard-slot--name {
+  top: 52.8%;
+  left: 29.5%;
+  right: 20.5%;
+  height: 6.4%;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.mc-idcard-slot--role {
+  top: 61.2%;
+  left: 29.5%;
+  right: 20.5%;
+  height: 4.5%;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--wood);
+}
+
+.mc-idcard-slot--uni {
+  top: 67.3%;
+  left: 29.5%;
+  right: 20.5%;
+  height: 4.5%;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--wood);
+}
+
+.mc-idcard-slot--meta {
+  top: 73.6%;
+  left: 21.5%;
+  right: 21.5%;
+  height: 8.6%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.mc-idcard-meta-top {
+  font-family: var(--font-pixel);
+  font-size: 8.5px;
+  color: var(--grass-dark);
+}
+
+.mc-idcard-meta-email {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--wood-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.mc-idcard-sheen {
+  position: absolute;
+  z-index: 4;
+  inset: 8% 12%;
+  border-radius: 18px;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.24) var(--sheen-x, 50%),
+    transparent 80%
+  );
+  opacity: 0.7;
+}
+
+.mc-idcard.is-glitch {
+  animation: mc-glitch 0.28s steps(2, end) 3;
+}
+
+@keyframes mc-glitch {
+  0% { filter: hue-rotate(0deg) drop-shadow(0 18px 26px rgba(74, 47, 25, 0.28)); }
+  50% { filter: hue-rotate(45deg) contrast(1.15) drop-shadow(3px 16px 26px rgba(90, 147, 54, 0.45)); }
+  100% { filter: hue-rotate(0deg) drop-shadow(0 18px 26px rgba(74, 47, 25, 0.28)); }
+}
+
+.mc-lanyard-hint {
+  margin: 6px 0 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.9);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--wood);
+  box-shadow: var(--shadow-sm);
+}
+
+/* =========================================================
+   SEAMLESS EDITORIAL SECTIONS WITH MINECRAFT BACKGROUNDS
+   ========================================================= */
+.mc-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 84px 0;
+  background-color: var(--cream);
+  scroll-margin-top: 68px;
+}
+
+.mc-section + .mc-section {
+  border-top: 1.5px solid var(--border);
+}
+
+.mc-section__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.mc-section__content {
+  position: relative;
+  z-index: 1;
+}
+
+.mc-section__head {
+  margin-bottom: 32px;
+}
+
+.mc-section__head--hero-band {
+  max-width: 560px;
+}
+
+.mc-section__head--right {
+  margin-left: auto;
+  max-width: 580px;
+  text-align: right;
+}
+
+.mc-section__head--right .mc-section__sub {
+  margin-left: auto;
+}
+
+.mc-filters--right {
+  justify-content: flex-end;
+}
+
+/* =========================================================
+   ZIGZAG SECTION HERO DECORATIONS (6 UNIQUE MINECRAFT ASSETS)
+   ========================================================= */
+.mc-section__decor {
+  position: absolute;
+  display: block;
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Mirror ONLY the decorative image element (never parents or text) */
+.mc-section__decor.is-mirrored {
+  transform: scaleX(-1);
+}
+
+.mc-section__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* 1. ABOUT ME — RIGHT (hero-landscape.png, 2048x768, full-bleed section cover) */
+.mc-section--about {
+  min-height: 480px;
+  background-color: var(--cream);
+}
+
+.mc-section__decor--about {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right bottom;
+  opacity: 0.94;
+}
+
+.mc-section__scrim--about {
+  background:
+    linear-gradient(
+      95deg,
+      rgba(252, 246, 234, 0.97) 0%,
+      rgba(252, 246, 234, 0.9) 42%,
+      rgba(252, 246, 234, 0.36) 64%,
+      transparent 84%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(252, 246, 234, 0.35) 0%,
+      transparent 16%,
+      transparent 88%,
+      rgba(252, 246, 234, 0.35) 100%
+    );
+}
+
+/* 2. EDUCATION — LEFT (hero-background.png, 1672x941, mirrored full-bleed cover) */
+.mc-section--education {
+  background-color: var(--cream-alt);
+}
+
+.mc-section__decor--education {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Mirrored via scaleX(-1): original right cottage/waterfall anchors to visual left */
+  object-position: right center;
+  opacity: 0.92;
+}
+
+.mc-section__scrim--education {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(247, 239, 224, 0.14) 30%,
+      rgba(247, 239, 224, 0.84) 50%,
+      rgba(247, 239, 224, 0.97) 64%,
+      var(--cream-alt) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(247, 239, 224, 0.45) 0%,
+      transparent 14%,
+      transparent 86%,
+      rgba(247, 239, 224, 0.45) 100%
+    );
+}
+
+/* 3. SKILLS — RIGHT (minecraft-trees.png, 1536x1024, full-height right backdrop) */
+.mc-section--skills {
+  background-color: #faf5e9;
+}
+
+.mc-section__decor--skills {
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+  opacity: 0.52;
+}
+
+.mc-section__scrim--skills {
+  background: linear-gradient(
+    90deg,
+    rgba(250, 245, 233, 0.72) 0%,
+    rgba(250, 245, 233, 0.24) 52%,
+    transparent 100%
+  );
+}
+
+/* 4. CAMPUS ACTIVITIES — LEFT (hero-campus-activities.png, 1672x941, mirrored full-bleed) */
+.mc-section--activities {
+  background-color: var(--cream-alt);
+}
+
+.mc-section--activities .mc-section__head--hero-band {
+  min-height: 148px;
+  margin-bottom: 36px;
+}
+
+.mc-section__decor--activities {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Mirrored via scaleX(-1): original right gazebo/trees anchor to visual left; built-in 35% transparent left absorbs aspect trim */
+  object-position: right top;
+  opacity: 0.92;
+}
+
+.mc-section__scrim--activities {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 40%,
+      rgba(247, 239, 224, 0.68) 58%,
+      rgba(247, 239, 224, 0.94) 74%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      transparent 82%,
+      rgba(247, 239, 224, 0.82) 100%
+    );
+}
+
+/* 5. PROJECTS — RIGHT (hero-project.jpg, 735x412, uncropped contain + soft edge feathering) */
+.mc-section--projects {
+  background-color: var(--cream);
+  padding: 68px 0;
+}
+
+.mc-section--projects .mc-section__head,
+.mc-section--certificates .mc-section__head {
+  margin-bottom: 20px;
+}
+
+.mc-section--projects .mc-filters,
+.mc-section--certificates .mc-filters {
+  margin-bottom: 22px;
+}
+
+.mc-section__decor--projects {
+  right: 0;
+  top: 0;
+  width: min(760px, 56vw);
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: right top;
+  opacity: 0.9;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.5) 22%, #000 44%),
+    linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.5) 22%, #000 44%),
+    linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.mc-section__scrim--projects {
+  background: linear-gradient(
+    90deg,
+    rgba(252, 246, 234, 0.94) 0%,
+    rgba(252, 246, 234, 0.56) 44%,
+    transparent 62%
+  );
+}
+
+/* 6. CERTIFICATES — LEFT (hero-certificates.jpg, 735x447, uncropped contain + soft edge feathering) */
+.mc-section--certificates {
+  background-color: var(--cream-alt);
+  padding: 68px 0;
+}
+
+.mc-section__decor--certificates {
+  left: 0;
+  top: 0;
+  width: min(760px, 56vw);
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: left top;
+  opacity: 0.9;
+  -webkit-mask-image:
+    linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.5) 22%, #000 44%),
+    linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.5) 22%, #000 44%),
+    linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.mc-section__scrim--certificates {
+  background: linear-gradient(
+    90deg,
+    transparent 38%,
+    rgba(247, 239, 224, 0.58) 56%,
+    rgba(247, 239, 224, 0.94) 72%
+  );
+}
+
+/* Clean minimalist cream backgrounds (Contact) */
+.mc-section--plain {
+  background-color: var(--cream);
+}
+
+.mc-section--plain-alt {
+  background-color: var(--cream-alt);
+}
+
+/* Content layout helpers */
+.mc-about-layout {
+  max-width: 620px;
+}
+
+.mc-about-prose p {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  color: var(--ink-muted);
+}
+
+.mc-about-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.mc-about-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: rgba(255, 253, 248, 0.92);
+  box-shadow: var(--shadow-sm);
+}
+
+.mc-about-pill__k {
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  color: var(--grass-dark);
+  text-transform: uppercase;
+}
+
+.mc-about-pill__v {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--wood-dark);
+}
+
+.mc-timeline--narrow {
+  max-width: 660px;
+}
+
+.mc-timeline--right {
+  margin-left: auto;
+  max-width: 640px;
+}
+
+.mc-tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--grass-soft);
+  color: var(--grass-dark);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.mc-section__title {
+  margin: 0;
+  font-family: var(--font-mc-display);
+  font-size: clamp(1.7rem, 3.1vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--wood-dark);
+  line-height: 1.16;
+}
+
+.mc-section__sub {
+  margin: 10px 0 0;
+  max-width: 600px;
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+}
+
+/* =========================================================
+   EDUCATION TIMELINE
+   ========================================================= */
+.mc-timeline {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  padding-left: 28px;
+}
+
+.mc-timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+.mc-timeline__item {
+  position: relative;
+}
+
+.mc-timeline__node {
+  position: absolute;
+  left: -26px;
+  top: 22px;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 3px solid var(--wood);
+}
+
+.mc-timeline__item.is-current .mc-timeline__node {
+  background: var(--grass);
+  border-color: var(--grass-dark);
+  box-shadow: 0 0 0 5px var(--grass-soft);
+}
+
+.mc-timeline__card {
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  border: 2px solid var(--border);
+  background: rgba(255, 253, 248, 0.93);
+  backdrop-filter: blur(4px);
+  box-shadow: var(--shadow-sm);
+}
+
+.mc-timeline__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.mc-timeline__years {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--wood);
+}
+
+.mc-timeline__name {
+  margin: 0 0 4px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--wood-dark);
+}
+
+.mc-timeline__level,
+.mc-timeline__major {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+.mc-timeline__major {
+  font-weight: 600;
+  color: var(--wood);
+  margin-top: 2px;
+}
+
+/* =========================================================
+   SKILLS — MINECRAFT SKILL INVENTORY & TECHNOLOGY COLLECTION
+   ========================================================= */
+.mc-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.mc-skill-panel {
+  --panel-accent: var(--grass);
+  --panel-accent-soft: rgba(90, 147, 54, 0.14);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 22px;
+  border-radius: 10px;
+  border: 2px solid #9c7a52;
+  background: rgba(255, 253, 248, 0.94);
+  backdrop-filter: blur(5px);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.88),
+    inset -2px -2px 0 rgba(110, 71, 38, 0.14),
+    0 5px 0 rgba(124, 92, 56, 0.22),
+    var(--shadow-sm);
+}
+
+.mc-skill-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 8px 8px 0 0;
+  background: var(--panel-accent);
+  opacity: 0.88;
+  pointer-events: none;
+}
+
+.mc-skill-panel--languages {
+  --panel-accent: #5a9336;
+  --panel-accent-soft: rgba(90, 147, 54, 0.14);
+}
+
+.mc-skill-panel--frameworks {
+  --panel-accent: #c96a34;
+  --panel-accent-soft: rgba(201, 106, 52, 0.14);
+}
+
+.mc-skill-panel--libraries {
+  --panel-accent: #4687bd;
+  --panel-accent-soft: rgba(70, 135, 189, 0.14);
+}
+
+.mc-skill-panel--web-db {
+  --panel-accent: #3d7d57;
+  --panel-accent-soft: rgba(61, 125, 87, 0.14);
+}
+
+.mc-skill-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1.5px dashed var(--border);
+}
+
+.mc-skill-panel__title-group {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.mc-skill-panel__icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--panel-accent-soft);
+  color: var(--panel-accent);
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.72),
+    inset -1.5px -1.5px 0 rgba(110, 71, 38, 0.12);
+}
+
+.mc-skill-panel__title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--wood-dark);
+  line-height: 1.2;
+}
+
+.mc-skill-panel__code {
+  display: inline-block;
+  margin-top: 2px;
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.mc-skill-panel__count {
+  flex-shrink: 0;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: var(--cream);
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  color: var(--wood);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Tailored Inventory Slot Grids per Category */
+.mc-inv-grid {
+  display: grid;
+  gap: 11px;
+  flex: 1;
+  align-content: start;
+}
+
+.mc-inv-grid--languages {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mc-inv-grid--frameworks {
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-content: center;
+}
+
+.mc-inv-grid--libraries {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.mc-inv-grid--web-db {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Individual Minecraft Inventory Slot */
+.mc-inv-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 13px 8px 11px;
+  border-radius: 8px;
+  border: 1.5px solid #d5c1a1;
+  background: linear-gradient(180deg, #faf3e5 0%, #f3e8d4 100%);
+  box-shadow:
+    inset 2px 2px 0 rgba(110, 71, 38, 0.11),
+    inset -2px -2px 0 rgba(255, 255, 255, 0.82),
+    0 2px 0 rgba(110, 71, 38, 0.08);
+  cursor: default;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.22s ease;
+}
+
+.mc-inv-slot:hover {
+  transform: translateY(-4px);
+  border-color: var(--grass);
+  background: linear-gradient(180deg, #fffdf8 0%, #f6efde 100%);
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 2px rgba(90, 147, 54, 0.16),
+    0 10px 18px rgba(74, 47, 25, 0.14);
+  z-index: 4;
+}
+
+/* Featured horizontal inventory slots for Frameworks (2 items -> balanced rich showcase) */
+.mc-inv-slot--featured {
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+.mc-inv-slot__accent-dot {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--slot-accent, var(--grass));
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.mc-inv-slot__sparkle {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  background: var(--grass);
+  clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.2s ease, transform 0.22s ease;
+  pointer-events: none;
+}
+
+.mc-inv-slot:hover .mc-inv-slot__sparkle {
+  opacity: 0.95;
+  transform: scale(1.15);
+}
+
+.mc-inv-slot__icon-wrap {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  border: 1.5px solid rgba(186, 161, 126, 0.55);
+  background: rgba(255, 253, 248, 0.92);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 5px rgba(74, 47, 25, 0.08);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+}
+
+.mc-inv-slot--featured .mc-inv-slot__icon-wrap {
+  width: 62px;
+  height: 62px;
+}
+
+.mc-inv-slot:hover .mc-inv-slot__icon-wrap {
+  transform: scale(1.1);
+  border-color: rgba(90, 147, 54, 0.45);
+}
+
+.mc-inv-slot__logo {
+  display: block;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.mc-inv-slot--featured .mc-inv-slot__logo {
+  width: 42px;
+  height: 42px;
+}
+
+.mc-inv-slot__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.mc-inv-slot--featured .mc-inv-slot__text {
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.mc-inv-slot__name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--wood-dark);
+  line-height: 1.24;
+  word-break: break-word;
+  transition: color 0.18s ease;
+}
+
+.mc-inv-slot--featured .mc-inv-slot__name {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.mc-inv-slot:hover .mc-inv-slot__name {
+  color: var(--grass-dark);
+}
+
+.mc-inv-slot__tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 253, 248, 0.88);
+  border: 1px solid rgba(200, 178, 146, 0.65);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  line-height: 1.25;
+}
+
+.mc-inv-slot--featured .mc-inv-slot__tag {
+  font-size: 11.5px;
+  padding: 3px 8px;
+}
+
+/* Minecraft-inspired Hover Tooltip (uses existing data only) */
+.mc-inv-slot__tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 9px;
+  border-radius: 5px;
+  border: 1.5px solid #6e4726;
+  background: #342314;
+  color: #fcf6ea;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 6px 14px rgba(42, 26, 12, 0.28);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+@media (hover: hover) {
+  .mc-inv-slot:hover .mc-inv-slot__tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* =========================================================
+   FILTERS & CARDS (ACTIVITIES, PROJECTS, CERTIFICATES)
+   ========================================================= */
+.mc-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.mc-filter-btn {
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.mc-filter-btn:hover {
+  border-color: var(--grass);
+  color: var(--grass-dark);
+}
+
+.mc-filter-btn.is-active {
+  background: var(--grass);
+  border-color: var(--grass-dark);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--grass-dark);
+}
+
+/* Activities, Projects & Certificates Responsive Grid: 1 col mobile -> 2 col tablet -> 3 col laptop -> 4 col desktop */
+.mc-activities-grid,
+.mc-projects-grid,
+.mc-certs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 481px) {
+  .mc-activities-grid,
+  .mc-projects-grid,
+  .mc-certs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 961px) {
+  .mc-activities-grid,
+  .mc-projects-grid,
+  .mc-certs-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .mc-activities-grid,
+  .mc-projects-grid,
+  .mc-certs-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* Compact Activity, Project & Certificate Card Overrides */
+.mc-activity-card,
+.mc-project-card {
+  padding: 10px;
+}
+
+.mc-cert-card {
+  padding: 8px;
+}
+
+.mc-activity-card .mc-card__body,
+.mc-project-card .mc-card__body,
+.mc-cert-card .mc-card__body {
+  padding: 10px 4px 2px;
+}
+
+.mc-activity-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.mc-activity-card__title {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.28;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mc-activity-card__flower {
+  margin-top: -2px;
+  transition: transform 0.2s ease;
+}
+
+.mc-activity-card:hover .mc-activity-card__flower {
+  transform: translateY(-2px) rotate(-6deg);
+}
+
+.mc-activity-card__desc {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mc-activities-tag-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.mc-activities-tag-row .mc-tag {
+  margin-bottom: 0;
+}
+
+.mc-activities-meadow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+  padding-right: 4px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.mc-meadow__item {
+  opacity: 0.92;
+}
+
+.mc-flower-sway {
+  transform-origin: bottom center;
+  animation: mc-flower-breeze 4.2s ease-in-out infinite;
+}
+
+.mc-flower-sway--alt {
+  animation-delay: -1.8s;
+  animation-duration: 4.8s;
+}
+
+@keyframes mc-flower-breeze {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.mc-project-card__title,
+.mc-cert-card__title {
+  margin: 0 0 10px;
+  font-size: 0.94rem;
+  line-height: 1.28;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mc-project-card__actions,
+.mc-cert-card__actions {
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.mc-project-card .mc-link-btn,
+.mc-cert-card .mc-link-btn {
+  padding: 6px 11px;
+  font-size: 12px;
+}
+
+.mc-card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 5px 0 var(--border), var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.mc-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: 0 8px 0 var(--border), var(--shadow-md);
+}
+
+.mc-project-card__media,
+.mc-cert-card__media {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.mc-gallery {
+  position: relative;
+}
+
+.mc-gallery__controls {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.mc-gallery__btn {
+  pointer-events: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(255, 253, 248, 0.8);
+  background: rgba(52, 35, 20, 0.72);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.mc-gallery__btn:hover {
+  background: var(--grass-dark);
+}
+
+.mc-gallery__dots {
+  display: inline-flex;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(52, 35, 20, 0.58);
+}
+
+.mc-gallery__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.mc-gallery__dot.is-active {
+  background: #fff;
+}
+
+.mc-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 14px 4px 4px;
+}
+
+.mc-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mc-card__title {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--wood-dark);
+  line-height: 1.3;
+}
+
+.mc-card__desc {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  flex: 1;
+}
+
+.mc-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--warm);
+  color: var(--wood);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  white-space: nowrap;
+  margin-bottom: 6px;
+}
+
+.mc-badge--green {
+  background: var(--grass-soft);
+  color: var(--grass-dark);
+}
+
+.mc-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.mc-tech-pill {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--wood);
+}
+
+.mc-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.mc-link-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--cream);
+  color: var(--wood-dark);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.mc-link-btn:hover {
+  border-color: var(--wood);
+  background: var(--warm);
+}
+
+.mc-link-btn--ghost {
+  background: var(--surface);
+}
+
+.mc-link-btn--accent {
+  background: var(--grass);
+  border-color: var(--grass-dark);
+  color: #fff;
+}
+
+.mc-link-btn--accent:hover {
+  background: var(--grass-dark);
+  border-color: var(--grass-dark);
+}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+.mc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(42, 26, 12, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.mc-modal {
+  width: min(720px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 16px;
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.mc-modal__head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  background: var(--cream);
+  border-bottom: 2px solid var(--border);
+}
+
+.mc-modal__title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mc-modal__head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--wood-dark);
+}
+
+.mc-modal__category {
+  margin-bottom: 0;
+}
+
+.mc-modal__close {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--wood-dark);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mc-modal__close:hover {
+  border-color: var(--wood);
+}
+
+.mc-modal__body {
+  padding: 22px;
+}
+
+.mc-modal__desc {
+  margin: 16px 0;
+  color: var(--ink-muted);
+}
+
+.mc-modal__section h4,
+.mc-modal__features h4 {
+  margin: 16px 0 8px;
+  font-size: 0.96rem;
+  color: var(--wood-dark);
+}
+
+.mc-modal__features ul {
+  margin: 0 0 20px;
+  padding-left: 18px;
+  color: var(--ink-muted);
+}
+
+.mc-modal__features li {
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.mc-modal__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* =========================================================
+   CONTACT & FOOTER
+   ========================================================= */
+.mc-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.mc-contact-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 4px 0 var(--border), var(--shadow-sm);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.mc-contact-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--grass);
+}
+
+.mc-contact-card__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--grass-soft);
+  color: var(--grass-dark);
+  flex-shrink: 0;
+}
+
+.mc-contact-card__meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mc-contact-card__meta strong {
+  font-size: 0.95rem;
+  color: var(--wood-dark);
+}
+
+.mc-contact-card__meta span {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mc-footer {
+  position: relative;
+  background: var(--cream-alt);
+  padding: 28px 0 24px;
+}
+
+.mc-footer__terrain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--grass) 0 18px,
+    var(--grass-dark) 18px 28px,
+    #77b43e 28px 42px
+  );
+  border-bottom: 3px solid var(--wood);
+}
+
+.mc-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mc-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--wood);
+}
+
+.mc-footer__block {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.mc-footer__right {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mc-footer__flora {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.mc-footer__top {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--grass-dark);
+}
+
+/* =========================================================
+   MINECRAFT DECORATIVE ACCENTS
+   ========================================================= */
+.mc-sprite {
+  display: inline-block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 5px rgba(74, 47, 25, 0.14));
+}
+
+/* Tasteful Minecraft pixel corner accents */
+.mc-pixel-corners {
+  position: relative;
+}
+
+.mc-pixel-corners::before,
+.mc-pixel-corners::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  border-radius: 1px;
+}
+
+.mc-pixel-corners::before {
+  top: 10px;
+  right: 10px;
+  background: var(--grass);
+  opacity: 0.45;
+}
+
+.mc-pixel-corners::after {
+  bottom: 10px;
+  left: 10px;
+  background: var(--wood);
+  opacity: 0.25;
+}
+
+/* Subtle Minecraft frame treatment for Certificates */
+.mc-cert-frame {
+  border-color: var(--border-strong);
+  background: linear-gradient(180deg, var(--surface) 0%, #fbf5e8 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(90, 147, 54, 0.12),
+    0 5px 0 var(--border),
+    var(--shadow-sm);
+}
+
+.mc-cert-frame:hover {
+  border-color: var(--grass);
+}
+
+/* =========================================================
+   MINECRAFT NATURE CORNER DECORATIONS (CONTAINERS & CARDS)
+   ========================================================= */
+.mc-has-corners {
+  position: relative;
+  overflow: visible;
+}
+
+.mc-corner-decor {
+  position: absolute;
+  width: var(--corner-size, 36px);
+  pointer-events: none;
+  user-select: none;
+  line-height: 0;
+  opacity: var(--corner-opacity, 1);
+}
+
+.mc-corner-decor--top-left {
+  top: var(--corner-y, -10px);
+  left: var(--corner-x, -10px);
+}
+
+.mc-corner-decor--top-right {
+  top: var(--corner-y, -10px);
+  right: var(--corner-x, -10px);
+}
+
+.mc-corner-decor--bottom-left {
+  bottom: var(--corner-y, -10px);
+  left: var(--corner-x, -10px);
+}
+
+.mc-corner-decor--bottom-right {
+  bottom: var(--corner-y, -10px);
+  right: var(--corner-x, -10px);
+}
+
+.mc-corner-decor__inner {
+  display: block;
+  width: 100%;
+  transform: rotate(var(--corner-rot, 0deg)) scaleX(var(--corner-flip, 1));
+  transform-origin: center bottom;
+}
+
+.mc-corner-decor__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 5px rgba(52, 35, 20, 0.18));
+}
+
+.mc-corner-decor__sprite {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mc-corner-decor--hero-tree {
+  transform: translateY(-76%);
+  filter: drop-shadow(0 6px 10px rgba(42, 26, 12, 0.22));
+}
+
+.mc-corner-decor--sway {
+  transform-origin: center bottom;
+  animation: mc-corner-breeze 4.8s ease-in-out infinite;
+}
+
+@keyframes mc-corner-breeze {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+/* =========================================================
+   MINECRAFT NATURE RAIN (INDEPENDENT CLOUDS & LEAVES)
+   ========================================================= */
+.mc-nature-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+  user-select: none;
+  contain: strict;
+}
+
+.mc-nature-rain.is-paused * {
+  animation-play-state: paused !important;
+}
+
+.mc-nature-rain__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mc-rain-sprite {
+  display: block;
+  overflow: visible;
+}
+
+.mc-rain-drop-img {
+  display: block;
+  object-fit: contain;
+}
+
+/* Raindrop Cloud Particle System (solid opacity: 1) */
+.mc-rain-cloud {
+  position: absolute;
+  top: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: mc-cloud-fall var(--rain-fall-dur, 7.5s) linear var(--rain-fall-delay, 0s) infinite;
+}
+
+.mc-rain-cloud__drift {
+  will-change: transform;
+  animation: mc-cloud-drift var(--cloud-sway-dur, 4s) ease-in-out var(--cloud-sway-delay, 0s) infinite alternate;
+}
+
+@keyframes mc-cloud-fall {
+  0% {
+    transform: translate3d(0, -40px, 0);
+    opacity: 0;
+  }
+  4% {
+    opacity: var(--rain-opacity, 1);
+  }
+  96% {
+    opacity: var(--rain-opacity, 1);
+  }
+  100% {
+    transform: translate3d(0, calc(100vh + 50px), 0);
+    opacity: 0;
+  }
+}
+
+@keyframes mc-cloud-drift {
+  0% {
+    transform: translate3d(calc(var(--cloud-drift-x, 24px) * -0.5), 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--cloud-drift-x, 24px) * 0.5), 0, 0);
+  }
+}
+
+/* Leaf Particle System */
+.mc-rain-leaf {
+  position: absolute;
+  top: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: mc-leaf-fall var(--rain-fall-dur, 14s) linear var(--rain-fall-delay, 0s) infinite;
+}
+
+.mc-rain-leaf__sway {
+  will-change: transform;
+  animation: mc-leaf-sway var(--leaf-sway-dur, 4.5s) ease-in-out var(--leaf-sway-delay, 0s) infinite alternate;
+}
+
+.mc-rain-leaf__spin {
+  will-change: transform;
+  transform-origin: center center;
+  animation: mc-leaf-spin var(--leaf-spin-dur, 7s) linear var(--leaf-spin-delay, 0s) infinite;
+}
+
+@keyframes mc-leaf-fall {
+  0% {
+    transform: translate3d(0, -80px, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--rain-opacity, 0.76);
+  }
+  90% {
+    opacity: var(--rain-opacity, 0.76);
+  }
+  100% {
+    transform: translate3d(0, calc(100vh + 100px), 0);
+    opacity: 0;
+  }
+}
+
+@keyframes mc-leaf-sway {
+  0% {
+    transform: translate3d(calc(var(--leaf-sway-x, 32px) * -1), 0, 0);
+  }
+  100% {
+    transform: translate3d(var(--leaf-sway-x, 32px), 0, 0);
+  }
+}
+
+@keyframes mc-leaf-spin {
+  0% {
+    transform: rotate(var(--leaf-angle-start, 0deg));
+  }
+  100% {
+    transform: rotate(var(--leaf-angle-end, 360deg));
+  }
+}
+
+/* =========================================================
+   MINECRAFT SCROLL-DRIVEN ZIGZAG CLIMBING LADDER ROUTE
+   ========================================================= */
+.mc-climbing-route {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+  user-select: none;
+}
+
+.mc-climbing-route__svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(74, 47, 25, 0.2));
+}
+
+.mc-climbing-route__endpoint {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
+.mc-climbing-route__endpoint-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mc-climbing-route__endpoint-img--start {
+  filter:
+    drop-shadow(0 6px 14px rgba(242, 193, 78, 0.36))
+    drop-shadow(0 3px 6px rgba(74, 47, 25, 0.2));
+}
+
+.mc-climbing-route__endpoint-img--finish {
+  filter:
+    drop-shadow(0 6px 16px rgba(226, 78, 24, 0.4))
+    drop-shadow(0 4px 8px rgba(42, 16, 12, 0.34));
+}
+
+.mc-climbing-route__endpoint-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.mc-climbing-route__endpoint-fallback--start {
+  background: linear-gradient(180deg, #fff8dc 0%, #f6d365 100%);
+  border: 2px solid #c9921c;
+  color: #5b3b06;
+}
+
+.mc-climbing-route__endpoint-fallback--finish {
+  background: linear-gradient(180deg, #4b1d3f 0%, #9b2219 100%);
+  border: 2px solid #ff7b1c;
+  color: #ffe28a;
+}
+
+.mc-climbing-route__character {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* Measured bottom landing clearance ONLY on Contact so FINISH Hell portal never overlaps contact cards */
+#contact.mc-section {
+  padding-bottom: 112px;
+}
+
+.mc-climbing-route__character-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(52, 35, 20, 0.3));
+}
+
+.mc-climbing-route__character-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  border: 2px solid var(--wood-dark);
+  background: linear-gradient(180deg, #2b6fe8 0% 52%, #24386e 52% 100%);
+  box-shadow: 0 4px 10px rgba(52, 35, 20, 0.25);
+}
+
+.mc-climbing-route--vertical {
+  opacity: 0.9;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS (1440, 1024, 768, 390, 320)
+   ========================================================= */
+@media (max-width: 1280px) {
+  .hero-content {
+    padding: 0 0 36px;
+  }
+
+  .mc-hero__copy {
+    margin-top: clamp(22px, 3.5vh, 42px);
+    padding: 28px 24px 24px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-content {
+    padding: 0 0 28px;
+  }
+
+  .mc-hero__copy {
+    margin-top: 20px;
+    padding: 24px 20px 20px;
+  }
+
+  .mc-hero__grid {
+    gap: 24px;
+  }
+
+  .mc-section {
+    padding: 72px 0;
+  }
+
+  .mc-section__decor--about,
+  .mc-section__decor--education,
+  .mc-section__decor--activities {
+    opacity: 0.84;
+  }
+
+  .mc-section__decor--projects,
+  .mc-section__decor--certificates {
+    width: min(560px, 50vw);
+    opacity: 0.78;
+  }
+
+  .mc-section__decor--skills {
+    opacity: 0.36;
+  }
+
+  .mc-corner-decor {
+    width: var(--corner-size-tablet, 28px);
+  }
+
+  .mc-inv-grid--libraries {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  /* Stack full-bleed uncropped GIF above hero content on tablet/mobile; preserve Minecraft panel styling */
+  .mc-hero {
+    grid-template-rows: auto auto;
+  }
+
+  .hero-background {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .hero-background-overlay {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      transparent 72%,
+      rgba(252, 246, 234, 0.85) 100%
+    );
+  }
+
+  .hero-content {
+    grid-row: 2;
+    grid-column: 1;
+    padding: 24px 0 44px;
+  }
+
+  .mc-hero__copy {
+    margin-top: 0;
+    padding: 26px 22px 22px;
+  }
+
+  .mc-hero__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .mc-lanyard-wrap {
+    margin-top: 0;
+  }
+
+  /* Tablet: return headings & timeline to comfortable left-aligned flow while keeping full-bleed subtle backdrop */
+  .mc-section__head--hero-band,
+  .mc-section__head--right {
+    margin-left: 0;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .mc-section__head--right .mc-section__sub {
+    margin-left: 0;
+  }
+
+  .mc-section--activities .mc-section__head--hero-band {
+    min-height: 0;
+    margin-bottom: 28px;
+  }
+
+  .mc-filters--right {
+    justify-content: flex-start;
+  }
+
+  .mc-about-layout,
+  .mc-timeline--narrow,
+  .mc-timeline--right {
+    margin-left: 0;
+    max-width: 100%;
+  }
+
+  .mc-section__decor--about {
+    opacity: 0.44;
+  }
+
+  .mc-section__decor--education {
+    opacity: 0.38;
+  }
+
+  .mc-section__decor--skills {
+    opacity: 0.28;
+  }
+
+  .mc-section__decor--activities {
+    opacity: 0.42;
+  }
+
+  .mc-section__decor--projects,
+  .mc-section__decor--certificates {
+    width: min(460px, 52vw);
+    opacity: 0.42;
+  }
+
+  .mc-section__scrim--about {
+    background: linear-gradient(
+      180deg,
+      rgba(252, 246, 234, 0.9) 0%,
+      rgba(252, 246, 234, 0.78) 60%,
+      rgba(252, 246, 234, 0.52) 100%
+    );
+  }
+
+  .mc-section__scrim--education {
+    background: linear-gradient(
+      180deg,
+      rgba(247, 239, 224, 0.9) 0%,
+      rgba(247, 239, 224, 0.8) 64%,
+      rgba(247, 239, 224, 0.56) 100%
+    );
+  }
+
+  .mc-section__scrim--activities,
+  .mc-section__scrim--certificates {
+    background: linear-gradient(
+      180deg,
+      rgba(247, 239, 224, 0.62) 0%,
+      rgba(247, 239, 224, 0.76) 55%,
+      rgba(247, 239, 224, 0.92) 100%
+    );
+  }
+
+  .mc-section__scrim--projects {
+    background: linear-gradient(
+      180deg,
+      rgba(252, 246, 234, 0.62) 0%,
+      rgba(252, 246, 234, 0.76) 55%,
+      rgba(252, 246, 234, 0.92) 100%
+    );
+  }
+
+  .mc-activities-tag-row {
+    justify-content: flex-start;
+  }
+
+  .mc-skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #contact.mc-section {
+    padding-bottom: 96px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mc-burger {
+    display: inline-flex;
+  }
+
+  .mc-nav__links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 20px 18px;
+    background: var(--cream);
+    border-bottom: 2px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+
+  .mc-nav__links.is-open {
+    display: flex;
+  }
+
+  .mc-nav__dev-link {
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .hero-content {
+    padding: 20px 0 40px;
+  }
+
+  .mc-section,
+  .mc-section--projects,
+  .mc-section--certificates {
+    padding: 58px 0;
+  }
+
+  .mc-section--about {
+    min-height: 0;
+  }
+
+  .mc-about-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  /* Mobile: seamless ambient backdrop softened for crisp readability */
+  .mc-section__decor--about,
+  .mc-section__decor--education,
+  .mc-section__decor--activities {
+    opacity: 0.26;
+  }
+
+  .mc-section__decor--projects,
+  .mc-section__decor--certificates {
+    width: min(320px, 70vw);
+    opacity: 0.24;
+  }
+
+  .mc-section__decor--skills {
+    opacity: 0.18;
+  }
+
+  .mc-activities-meadow {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  #contact.mc-section {
+    padding-bottom: 84px;
+  }
+
+  .mc-corner-decor {
+    width: var(--corner-size-mobile, 22px);
+  }
+
+  .mc-corner-decor--hide-mobile {
+    display: none;
+  }
+
+  .mc-skill-panel {
+    padding: 16px 14px 18px;
+  }
+
+  .mc-inv-grid--languages,
+  .mc-inv-grid--libraries,
+  .mc-inv-grid--web-db {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .mc-inv-slot--featured {
+    padding: 14px 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .mc-container {
+    width: calc(100% - 24px);
+  }
+
+  .mc-hero__copy {
+    padding: 22px 16px 18px;
+  }
+
+  .mc-hero__title {
+    font-size: clamp(1.6rem, 7.2vw, 2.05rem);
+  }
+
+  .mc-hero__stats {
+    grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+    gap: 8px;
+  }
+
+  .mc-stat {
+    padding: 8px 8px;
+  }
+
+  .mc-stat__value {
+    font-size: 1.05rem;
+  }
+
+  .mc-stat__label {
+    font-size: 11px;
+  }
+
+  .mc-section {
+    padding: 48px 0;
+  }
+
+  .mc-lanyard-stage {
+    transform: scale(0.86);
+    transform-origin: top center;
+    margin-bottom: -68px;
+  }
+}
+
+@media (max-width: 360px) {
+  /* Very narrow mobile viewports (e.g. 320x740): hide decorative section art to keep layout clean */
+  .mc-section__decor {
+    display: none;
+  }
+
+  .mc-inv-slot {
+    padding: 10px 6px 9px;
+    gap: 6px;
+  }
+
+  .mc-inv-slot__icon-wrap {
+    width: 44px;
+    height: 44px;
+  }
+
+  .mc-inv-slot__logo {
+    width: 28px;
+    height: 28px;
+  }
+
+  .mc-inv-slot__name {
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-background-gif--anim,
+  .mc-idcard-photo,
+  .mc-idcard-photo__img {
+    transition-duration: 120ms !important;
+  }
+
+  .mc-climbing-route__character {
+    will-change: auto;
+  }
+
+  .mc-flower-sway,
+  .mc-corner-decor--sway {
+    animation: none;
+  }
+
+  .mc-inv-slot,
+  .mc-inv-slot__icon-wrap,
+  .mc-inv-slot__sparkle,
+  .mc-inv-slot__tooltip {
+    transition: none;
+  }
+
+  .mc-inv-slot:hover {
+    transform: none;
+  }
+
+  .mc-inv-slot:hover .mc-inv-slot__icon-wrap {
+    transform: none;
+  }
+
+  .mc-nature-rain {
+    display: none;
+  }
+}
