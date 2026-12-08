@@ -1,8 +1,10 @@
 import { ASSETS } from "../config/assets";
 import { useLanguage } from "../context/LanguageContext";
-import { EDUCATION_LIST, PROFILE_INFO } from "../data/portfolio";
+import { PROFILE_INFO } from "../data/portfolio";
 import MinecraftCornerDecoration from "./MinecraftCornerDecoration";
+import MinecraftSectionEnvironment from "./MinecraftSectionEnvironment";
 import SectionDecoration from "./SectionDecoration";
+import EducationRiver from "./education/EducationRiver";
 
 export default function AboutEducationSection() {
   const { t } = useLanguage();
@@ -12,6 +14,7 @@ export default function AboutEducationSection() {
       {/* ABOUT ME — Zigzag RIGHT decoration: hero-landscape.png */}
       <section id="about" className="mc-section mc-section--about">
         <SectionDecoration section="about" />
+        <MinecraftSectionEnvironment section="about" />
 
         <div className="mc-container mc-section__content">
           <div className="mc-section__head">
@@ -80,82 +83,40 @@ export default function AboutEducationSection() {
         </div>
       </section>
 
-      {/* EDUCATION — Zigzag LEFT decoration: hero-background.png (mirrored) */}
-      <section id="education" className="mc-section mc-section--education">
-        <SectionDecoration section="education" />
+      {/* EDUCATION — Open Full-Width Minecraft River Adventure */}
+      <section id="education" className="mc-section mc-section--education education-journey">
+        {/* Hero Education Scenery (hero-education.jpg, 736x414, feathered seamlessly on top-left) */}
+        <div className="edu-hero-scenery" aria-hidden="true">
+          <img
+            src={ASSETS.education.heroBg}
+            alt=""
+            width={736}
+            height={414}
+            loading="lazy"
+            decoding="async"
+            className="edu-hero-scenery__img"
+          />
+          <div className="edu-hero-scenery__veil" />
+        </div>
 
-        <div className="mc-container mc-section__content">
-          <div className="mc-section__head mc-section__head--right">
+        <div className="mc-container mc-section__content education-journey__top">
+          <div className="mc-section__head education-journey__head">
             <span className="mc-tag">{t({ en: "MILESTONES", id: "PENDIDIKAN" })}</span>
             <h2 className="mc-section__title">
               {t({ en: "Education Journey", id: "Riwayat Pendidikan" })}
             </h2>
             <p className="mc-section__sub">
               {t({
-                en: "Academic foundation in Computer Science and Software Engineering alongside continuous practical development.",
-                id: "Fondasi akademik di bidang Ilmu Komputer dan Rekayasa Perangkat Lunak disertai pengembangan proyek praktis.",
+                en: "An open Minecraft river adventure tracing my learning journey from elementary school through Computer Science & Software Engineering.",
+                id: "Petualangan sungai Minecraft terbuka yang menelusuri perjalanan belajar saya dari sekolah dasar hingga Ilmu Komputer & Rekayasa Perangkat Lunak.",
               })}
             </p>
           </div>
+        </div>
 
-          <div className="mc-timeline mc-timeline--narrow mc-timeline--right">
-            {EDUCATION_LIST.map((edu, index) => (
-              <article
-                key={edu.name}
-                className={`mc-timeline__item${edu.current ? " is-current" : ""}`}
-              >
-                <div className="mc-timeline__node" aria-hidden="true" />
-                <div className="mc-timeline__card mc-has-corners">
-                  {index === 0 && (
-                    <>
-                      <MinecraftCornerDecoration
-                        src={ASSETS.minecraft.fallingLeaves[3]}
-                        position="top-right"
-                        size={32}
-                        tabletSize={26}
-                        mobileSize={20}
-                        offsetX={-10}
-                        offsetY={-12}
-                      />
-                      <MinecraftCornerDecoration
-                        src={ASSETS.minecraft.fallingLeaves[8]}
-                        position="bottom-right"
-                        size={22}
-                        tabletSize={18}
-                        mobileSize={16}
-                        offsetX={-7}
-                        offsetY={-8}
-                        hideOnMobile
-                      />
-                    </>
-                  )}
-                  {index === 2 && (
-                    <MinecraftCornerDecoration
-                      src={ASSETS.minecraft.fallingLeaves[5]}
-                      position="bottom-right"
-                      size={22}
-                      tabletSize={18}
-                      mobileSize={16}
-                      offsetX={-7}
-                      offsetY={-8}
-                      hideOnMobile
-                    />
-                  )}
-                  <div className="mc-timeline__meta">
-                    <span className="mc-timeline__years">{edu.years}</span>
-                    {edu.current && (
-                      <span className="mc-badge mc-badge--green">
-                        {t({ en: "Current", id: "Sedang Berjalan" })}
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="mc-timeline__name">{edu.name}</h3>
-                  <p className="mc-timeline__level">{t(edu.level)}</p>
-                  {edu.major && <p className="mc-timeline__major">{t(edu.major)}</p>}
-                </div>
-              </article>
-            ))}
-          </div>
+        {/* Full-width Open River World (outside narrow card box) */}
+        <div className="education-journey__world">
+          <EducationRiver />
         </div>
       </section>
     </>

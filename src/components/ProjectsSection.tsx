@@ -10,6 +10,7 @@ import {
 } from "../data/portfolio";
 import AssetImage from "./AssetImage";
 import MinecraftCornerDecoration from "./MinecraftCornerDecoration";
+import MinecraftSectionEnvironment from "./MinecraftSectionEnvironment";
 import SectionDecoration from "./SectionDecoration";
 
 export default function ProjectsSection() {
@@ -38,6 +39,7 @@ export default function ProjectsSection() {
     /* PROJECTS — Zigzag RIGHT decoration: hero-project.png */
     <section id="projects" className="mc-section mc-section--projects">
       <SectionDecoration section="projects" />
+      <MinecraftSectionEnvironment section="projects" />
 
       <div className="mc-container mc-section__content">
         <div className="mc-section__head mc-section__head--hero-band">
@@ -96,6 +98,18 @@ export default function ProjectsSection() {
                   hideOnMobile
                 />
               )}
+              {index === 5 && (
+                <MinecraftCornerDecoration
+                  src={ASSETS.minecraft.fallingLeaves[6]}
+                  position="top-left"
+                  size={20}
+                  tabletSize={18}
+                  mobileSize={16}
+                  offsetX={-7}
+                  offsetY={-8}
+                  hideOnMobile
+                />
+              )}
               {index === 7 && (
                 <MinecraftCornerDecoration
                   src={ASSETS.minecraft.fallingLeaves[5]}
@@ -104,6 +118,19 @@ export default function ProjectsSection() {
                   tabletSize={18}
                   mobileSize={16}
                   offsetX={-7}
+                  offsetY={-8}
+                  hideOnMobile
+                />
+              )}
+              {index === 9 && (
+                <MinecraftCornerDecoration
+                  src={ASSETS.minecraft.fallingLeaves[3]}
+                  position="bottom-left"
+                  size={22}
+                  tabletSize={18}
+                  mobileSize={16}
+                  mirror
+                  offsetX={-8}
                   offsetY={-8}
                   hideOnMobile
                 />

@@ -2,6 +2,7 @@ import { ASSETS } from "../config/assets";
 import { useLanguage } from "../context/LanguageContext";
 import { PROFILE_INFO } from "../data/portfolio";
 import MinecraftCornerDecoration from "./MinecraftCornerDecoration";
+import MinecraftSectionEnvironment from "./MinecraftSectionEnvironment";
 import VoxelBrandMark from "./VoxelBrandMark";
 
 type ContactItem = {
@@ -67,6 +68,7 @@ export default function ContactSection() {
     <>
       {/* CONTACT — Clean cream background (minimalist until dedicated bg asset is added) */}
       <section id="contact" className="mc-section mc-section--plain">
+        <MinecraftSectionEnvironment section="contact" />
         <div className="mc-container mc-section__content">
           <div className="mc-section__head">
             <span className="mc-tag">{t({ en: "GET IN TOUCH", id: "HUBUNGI SAYA" })}</span>

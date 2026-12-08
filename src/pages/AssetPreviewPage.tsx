@@ -45,6 +45,10 @@ const SECTIONS: { title: string; items: AssetItem[] }[] = [
       { label: "ladder-climber-character.png", src: ASSETS.minecraft.ladder.character, aspect: "2/3", fit: "contain" },
       { label: "start-heaven.png", src: ASSETS.minecraft.ladder.startHeaven, aspect: "2/1", fit: "contain" },
       { label: "finish-hell.png", src: ASSETS.minecraft.ladder.finishHell, aspect: "2/1", fit: "contain" },
+      { label: "cursor-default-mirrored.png", src: ASSETS.minecraft.cursors.default, aspect: "1/1", fit: "contain" },
+      { label: "cursor-pointer.png", src: ASSETS.minecraft.cursors.pointer, aspect: "1/1", fit: "contain" },
+      { label: "cursor-grab.png", src: ASSETS.minecraft.cursors.grab, aspect: "1/1", fit: "contain" },
+      { label: "cursor-grabbing.png", src: ASSETS.minecraft.cursors.grabbing, aspect: "1/1", fit: "contain" },
     ],
   },
   {

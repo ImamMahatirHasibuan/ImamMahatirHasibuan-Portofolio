@@ -1,0 +1,123 @@
+/* ==========================================================================
+   MINECRAFT SECTION ENVIRONMENT LAYER
+   Reusable, strictly scoped (.mc-env*) decorative props placed behind main
+   section content (z-index: 0, DOM after SectionDecoration, below .mc-section__content z-index: 1).
+   Zero pointer interception, zero layout shift, GPU-only subtle motion.
+   ========================================================================== */
+
+.mc-env {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.mc-env__item {
+  position: absolute;
+  display: block;
+  width: var(--env-size, 64px);
+  opacity: var(--env-opacity, 1);
+  pointer-events: none;
+  user-select: none;
+}
+
+.mc-env__inner {
+  display: block;
+  width: 100%;
+  transform: scaleX(var(--env-flip, 1)) rotate(var(--env-rot, 0deg));
+  transform-origin: center bottom;
+}
+
+.mc-env__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px rgba(42, 54, 28, 0.16));
+}
+
+.mc-env__sprite {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 6px rgba(42, 54, 28, 0.14));
+}
+
+.mc-env__item--clip-tree .mc-env__img {
+  clip-path: inset(0 2% 0 2%);
+}
+
+/* Subtle environmental animations (GPU transform only) */
+.mc-env__item--sway .mc-env__inner {
+  animation: mc-env-sway 4.4s ease-in-out var(--env-delay, 0s) infinite;
+}
+
+.mc-env__item--float .mc-env__inner {
+  animation: mc-env-float 5.2s ease-in-out var(--env-delay, 0s) infinite;
+}
+
+.mc-env__item--drift {
+  animation: mc-env-drift 18s ease-in-out var(--env-delay, 0s) infinite alternate;
+}
+
+@keyframes mc-env-sway {
+  0%,
+  100% {
+    transform: scaleX(var(--env-flip, 1)) rotate(var(--env-rot, 0deg));
+  }
+  50% {
+    transform: scaleX(var(--env-flip, 1)) rotate(calc(var(--env-rot, 0deg) + 3.2deg));
+  }
+}
+
+@keyframes mc-env-float {
+  0%,
+  100% {
+    transform: scaleX(var(--env-flip, 1)) translate3d(0, 0, 0) rotate(var(--env-rot, 0deg));
+  }
+  50% {
+    transform: scaleX(var(--env-flip, 1)) translate3d(0, -6px, 0) rotate(calc(var(--env-rot, 0deg) + 2deg));
+  }
+}
+
+@keyframes mc-env-drift {
+  from {
+    transform: translate3d(-10px, 0, 0);
+  }
+  to {
+    transform: translate3d(12px, 0, 0);
+  }
+}
+
+/* Tablet (<= 1180px): hide dense desktop-only clusters to keep grid clean */
+@media (max-width: 1180px) {
+  .mc-env__item {
+    width: var(--env-size-tablet, 48px);
+  }
+
+  .mc-env__item--hide-tablet {
+    display: none;
+  }
+}
+
+/* Mobile (<= 768px): keep only light non-intrusive corner/margin accents */
+@media (max-width: 768px) {
+  .mc-env__item {
+    width: var(--env-size-mobile, 32px);
+  }
+
+  .mc-env__item--hide-mobile {
+    display: none;
+  }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .mc-env__item--sway .mc-env__inner,
+  .mc-env__item--float .mc-env__inner,
+  .mc-env__item--drift {
+    animation: none !important;
+  }
+}

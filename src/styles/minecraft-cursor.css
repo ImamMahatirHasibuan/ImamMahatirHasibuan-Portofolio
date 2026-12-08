@@ -1,0 +1,88 @@
+/* =========================================================
+   MINECRAFT CUSTOM CURSOR SYSTEM
+   - Uses 64x64 RGBA pixel-art PNGs rendered at crisp 32x32 CSS px
+     via image-set(... 2x) with 64x64 URL & native OS cursor fallbacks.
+   - Strictly scoped to fine-pointer hover devices (desktop & pointer tablets).
+   - Touch / mobile devices keep 100% native touch interactions.
+   - Zero pointer-events interference; preserves Lanyard drag & I-beam text cursor.
+   ========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  /* 1. Default Cursor — Mirrored Diamond Sword (top-left tip hotspot: 3,3 at 32px / 6,5 at 64px) */
+  html.mc-cursor-ready,
+  html.mc-cursor-ready body,
+  html.mc-cursor-ready .mc-inv-slot {
+    cursor: url("/assets/minecraft/cursors/cursor-default-mirrored.png") 6 5, default;
+    cursor: -webkit-image-set(url("/assets/minecraft/cursors/cursor-default-mirrored.png") 2x) 3 3, default;
+    cursor: image-set(url("/assets/minecraft/cursors/cursor-default-mirrored.png") 2x) 3 3, default;
+  }
+
+  /* 2. Pointer Cursor — Minecraft Hand (index fingertip hotspot: 12,2 at 32px / 24,4 at 64px) */
+  html.mc-cursor-ready a[href],
+  html.mc-cursor-ready a[href] *,
+  html.mc-cursor-ready button:not(:disabled),
+  html.mc-cursor-ready button:not(:disabled) *,
+  html.mc-cursor-ready [role="button"]:not([aria-disabled="true"]),
+  html.mc-cursor-ready [role="button"]:not([aria-disabled="true"]) *,
+  html.mc-cursor-ready [role="tab"],
+  html.mc-cursor-ready [role="tab"] *,
+  html.mc-cursor-ready summary,
+  html.mc-cursor-ready label[for],
+  html.mc-cursor-ready select,
+  html.mc-cursor-ready .mc-nav__brand,
+  html.mc-cursor-ready .mc-nav__link,
+  html.mc-cursor-ready .mc-btn,
+  html.mc-cursor-ready .mc-link-btn,
+  html.mc-cursor-ready .mc-filter-btn,
+  html.mc-cursor-ready .mc-gallery__btn,
+  html.mc-cursor-ready .mc-modal__close,
+  html.mc-cursor-ready .mc-contact-card,
+  html.mc-cursor-ready .mc-contact-card *,
+  html.mc-cursor-ready .mc-project-card__media,
+  html.mc-cursor-ready .mc-project-card__media *,
+  html.mc-cursor-ready .mc-cert-card__media,
+  html.mc-cursor-ready .mc-cert-card__media *,
+  html.mc-cursor-ready .mc-lang-btn,
+  html.mc-cursor-ready .mc-burger,
+  html.mc-cursor-ready .mc-footer__top {
+    cursor: url("/assets/minecraft/cursors/cursor-pointer.png") 24 4, pointer;
+    cursor: -webkit-image-set(url("/assets/minecraft/cursors/cursor-pointer.png") 2x) 12 2, pointer;
+    cursor: image-set(url("/assets/minecraft/cursors/cursor-pointer.png") 2x) 12 2, pointer;
+  }
+
+  /* 3. Grab Cursor — Minecraft Open Hand (palm center hotspot: 16,16 at 32px / 32,32 at 64px) */
+  html.mc-cursor-ready .mc-idcard,
+  html.mc-cursor-ready .mc-idcard *,
+  html.mc-cursor-ready [data-draggable="true"],
+  html.mc-cursor-ready [data-draggable="true"] * {
+    cursor: url("/assets/minecraft/cursors/cursor-grab.png") 32 32, grab;
+    cursor: -webkit-image-set(url("/assets/minecraft/cursors/cursor-grab.png") 2x) 16 16, grab;
+    cursor: image-set(url("/assets/minecraft/cursors/cursor-grab.png") 2x) 16 16, grab;
+  }
+
+  /* 4. Grabbing Cursor — Minecraft Clenched Hand (instant lock during active Lanyard/element drag) */
+  html.mc-cursor-ready .mc-idcard.is-dragging,
+  html.mc-cursor-ready .mc-idcard.is-dragging *,
+  html.mc-cursor-ready.mc-cursor-grabbing,
+  html.mc-cursor-ready.mc-cursor-grabbing *,
+  html.mc-cursor-ready:has(.mc-idcard.is-dragging),
+  html.mc-cursor-ready:has(.mc-idcard.is-dragging) * {
+    cursor: url("/assets/minecraft/cursors/cursor-grabbing.png") 32 32, grabbing !important;
+    cursor: -webkit-image-set(url("/assets/minecraft/cursors/cursor-grabbing.png") 2x) 16 16, grabbing !important;
+    cursor: image-set(url("/assets/minecraft/cursors/cursor-grabbing.png") 2x) 16 16, grabbing !important;
+  }
+
+  /* 5. Preserve Native System I-Beam Cursor for Text Inputs & Editable Surfaces */
+  html.mc-cursor-ready input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  html.mc-cursor-ready textarea,
+  html.mc-cursor-ready [contenteditable="true"],
+  html.mc-cursor-ready [contenteditable=""] {
+    cursor: text;
+  }
+
+  /* Disabled interactive controls */
+  html.mc-cursor-ready button:disabled,
+  html.mc-cursor-ready [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}

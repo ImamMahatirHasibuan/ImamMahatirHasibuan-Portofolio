@@ -1,0 +1,1488 @@
+/* ==========================================================================
+   MINECRAFT EDUCATION JOURNEY — OPEN FULL-WIDTH RIVER ADVENTURE
+   Strictly isolated to .education-journey / .edu-* classes.
+   Zero rectangular frame/card wrapper around the river environment.
+   Does not alter Navbar, Hero, About, Skills, Climbing Route, or Lanyard.
+   ========================================================================== */
+
+.education-journey {
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 42% at 62% 52%, rgba(208, 236, 206, 0.28), transparent 72%),
+    radial-gradient(ellipse 75% 44% at 32% 84%, rgba(196, 228, 248, 0.22), transparent 72%),
+    var(--cream-alt);
+  padding-top: 76px;
+  padding-bottom: 72px;
+}
+
+/* --------------------------------------------------------------------------
+   HERO EDUCATION SCENERY (hero-education.jpg, 736x414)
+   LEFT-ALIGNED | HORIZONTALLY MIRRORED | SOLID LEFT -> SMOOTH FADE RIGHT
+   Mask lives on the untransformed wrapper; scaleX(-1) lives ONLY on <img>
+   so the cottage/cherry tree moves left while the fade stays solid-left -> right.
+   -------------------------------------------------------------------------- */
+.edu-hero-scenery {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: auto;
+  width: min(1140px, 80vw);
+  max-width: 100%;
+  max-height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      #000 0%,
+      #000 34%,
+      rgba(0, 0, 0, 0.74) 56%,
+      rgba(0, 0, 0, 0.18) 82%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 68%,
+      rgba(0, 0, 0, 0.45) 86%,
+      transparent 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(
+      to right,
+      #000 0%,
+      #000 34%,
+      rgba(0, 0, 0, 0.74) 56%,
+      rgba(0, 0, 0, 0.18) 82%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 68%,
+      rgba(0, 0, 0, 0.45) 86%,
+      transparent 100%
+    );
+  mask-composite: intersect;
+}
+
+.edu-hero-scenery__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: left top;
+  transform: scaleX(-1);
+  opacity: 0.9;
+}
+
+.edu-hero-scenery__veil {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION HEADING (TOP-RIGHT ON DESKTOP, COMPLEMENTING LEFT HERO SCENERY)
+   -------------------------------------------------------------------------- */
+.education-journey__top {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 12px;
+}
+
+.education-journey__head {
+  margin-left: auto;
+  max-width: 560px;
+  text-align: right;
+  margin-bottom: 0;
+}
+
+.education-journey__head .mc-section__sub {
+  margin-left: auto;
+}
+
+/* --------------------------------------------------------------------------
+   FULL-WIDTH OPEN WORLD CONTAINER (NO CARD BOX, NO BORDER, NO RECTANGLE)
+   Spans ~88-94% of viewport while staying clear of the outer Climbing Ladder
+   -------------------------------------------------------------------------- */
+.education-journey__world {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 5.2vw, 82px);
+}
+
+.edu-river-shell {
+  position: relative;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   BORDERLESS FLOATING QUICK-STAGE NAVIGATION STRIP
+   -------------------------------------------------------------------------- */
+.edu-river-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px 16px;
+  margin: 6px 0 18px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.edu-river-legend__hint {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+  background: rgba(255, 252, 245, 0.72);
+  padding: 4px 12px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+.edu-river-legend__pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.edu-river-legend__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 9px;
+  border: 1.5px solid rgba(138, 91, 50, 0.35);
+  background: rgba(255, 253, 247, 0.9);
+  color: var(--wood-dark);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  box-shadow: 0 3px 8px rgba(64, 42, 18, 0.08);
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.edu-river-legend__pill:hover,
+.edu-river-legend__pill:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--grass-dark);
+  background: var(--grass-soft);
+  outline: none;
+}
+
+.edu-river-legend__pill.is-active {
+  background: var(--grass);
+  border-color: var(--grass-dark);
+  color: #ffffff;
+  box-shadow: 0 3px 0 rgba(46, 97, 25, 0.35);
+}
+
+.edu-river-legend__pill.is-current:not(.is-active) {
+  border-color: var(--grass);
+  background: rgba(226, 244, 212, 0.85);
+}
+
+.edu-river-legend__num {
+  opacity: 0.72;
+}
+
+/* --------------------------------------------------------------------------
+   OPEN RIVER ENVIRONMENT STAGE (COMPLETELY BORDERLESS & TRANSPARENT)
+   -------------------------------------------------------------------------- */
+.edu-river {
+  position: relative;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.edu-river--desktop {
+  aspect-ratio: 1320 / 820;
+  min-height: 580px;
+}
+
+.edu-river--mobile {
+  aspect-ratio: 360 / 1120;
+  min-height: 0;
+}
+
+/* Start & Finish subtle adventure markers */
+.edu-river__marker {
+  position: absolute;
+  z-index: 5;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+  user-select: none;
+  box-shadow: 0 3px 8px rgba(45, 31, 14, 0.14);
+}
+
+.edu-river--desktop .edu-river__marker--start {
+  left: 16.5%;
+  top: 4.5%;
+  background: rgba(255, 253, 246, 0.94);
+  color: #1d649d;
+  border: 1.5px solid rgba(45, 149, 224, 0.45);
+}
+
+.edu-river--desktop .edu-river__marker--finish {
+  right: 2.5%;
+  bottom: 0.5%;
+  background: var(--grass);
+  color: #ffffff;
+  border: 1.5px solid var(--grass-dark);
+}
+
+.edu-river--mobile .edu-river__marker--start {
+  left: 50%;
+  top: 0.4%;
+  transform: translateX(-50%);
+  background: rgba(255, 253, 246, 0.94);
+  color: #1d649d;
+  border: 1.5px solid rgba(45, 149, 224, 0.45);
+  white-space: nowrap;
+}
+
+.edu-river--mobile .edu-river__marker--finish {
+  left: 50%;
+  bottom: 0.4%;
+  transform: translateX(-50%);
+  background: var(--grass);
+  color: #ffffff;
+  border: 1.5px solid var(--grass-dark);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   SVG RIVER LAYERS & WATER FLOW ANIMATIONS
+   -------------------------------------------------------------------------- */
+.edu-river__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+}
+
+.edu-river__current--primary {
+  animation: edu-river-flow 7.5s linear infinite;
+}
+
+.edu-river__current--secondary {
+  animation: edu-river-flow-slow 11s linear infinite;
+}
+
+.edu-river__current--foam {
+  animation: edu-river-flow 13s linear infinite;
+}
+
+.edu-river__glint--1 {
+  animation: edu-glint-pulse 3.4s ease-in-out infinite;
+}
+
+.edu-river__glint--2 {
+  animation: edu-glint-pulse 4.1s ease-in-out -1.3s infinite;
+}
+
+.edu-river__glint--3 {
+  animation: edu-glint-pulse 3.8s ease-in-out -2.2s infinite;
+}
+
+/* --------------------------------------------------------------------------
+   OPEN ENVIRONMENT DECORATIONS LAYER (DISTRIBUTED LEFT, CENTER & RIGHT)
+   -------------------------------------------------------------------------- */
+.edu-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
+.edu-decor img {
+  position: absolute;
+  display: block;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.edu-decor img.is-mirrored {
+  transform: translate(-50%, -50%) scaleX(-1);
+}
+
+/* Subtle drifting sky clouds */
+.edu-decor__cloud {
+  opacity: 0.58;
+  transform: translate(-50%, -50%);
+}
+
+.edu-decor__cloud--1 {
+  left: 38%;
+  top: 2.5%;
+  width: 8.2%;
+  animation: edu-cloud-drift 16s ease-in-out infinite alternate;
+}
+
+.edu-decor__cloud--2 {
+  left: 72%;
+  top: 3.5%;
+  width: 6.8%;
+  animation: edu-cloud-drift 20s ease-in-out -5s infinite alternate-reverse;
+}
+
+/* Waterfall source anchored at river head */
+.edu-decor__waterfall--desktop {
+  left: 9.8%;
+  top: 10.6%;
+  width: 14.2%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 10px 14px rgba(32, 86, 128, 0.22));
+}
+
+.edu-decor__waterfall--mobile {
+  left: 50%;
+  top: 7.4%;
+  width: 36%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 6px 8px rgba(32, 86, 128, 0.2));
+}
+
+/* Wooden Lantern Dock at river exit (University finish) */
+.edu-decor__dock--desktop {
+  left: 89.2%;
+  top: 86.2%;
+  width: 15.8%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 10px 14px rgba(40, 29, 16, 0.22));
+}
+
+.edu-decor__dock--mobile {
+  left: 50%;
+  top: 93.2%;
+  width: 39%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 6px 10px rgba(40, 29, 16, 0.2));
+}
+
+/* Floating Minecraft oak boat */
+.edu-decor__boat--desktop {
+  left: 78.6%;
+  top: 74.8%;
+  width: 5.8%;
+  transform: translate(-50%, -50%);
+  animation: edu-boat-bob 4.4s ease-in-out infinite;
+  filter: drop-shadow(0 5px 6px rgba(17, 68, 122, 0.28));
+}
+
+.edu-decor__boat--mobile {
+  left: 73%;
+  top: 71.5%;
+  width: 13.5%;
+  transform: translate(-50%, -50%);
+  animation: edu-boat-bob 4.4s ease-in-out infinite;
+}
+
+/* Scenic River Stones & Mossy Bank Dioramas */
+.edu-decor__stones {
+  clip-path: inset(1% 3% 1% 3%);
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 8px 12px rgba(42, 68, 36, 0.16));
+}
+
+.edu-decor__stones--d1 {
+  left: 8.5%;
+  top: 41.5%;
+  width: 10.6%;
+}
+
+.edu-decor__stones--d2 {
+  left: 90.5%;
+  top: 56.5%;
+  width: 9.8%;
+}
+
+.edu-decor__stones--m1 {
+  left: 16.5%;
+  top: 52.8%;
+  width: 15.5%;
+  opacity: 0.94;
+}
+
+/* Asymmetric Voxel Oak Trees distributed across left, center-edges & right open banks */
+.edu-decor__tree {
+  clip-path: inset(0 2% 0 2%);
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 10px 12px rgba(34, 62, 24, 0.18));
+}
+
+.edu-decor__tree--d1 {
+  left: 88.5%;
+  top: 10.2%;
+  width: 9.6%;
+}
+
+.edu-decor__tree--d2 {
+  left: 6.2%;
+  top: 79.5%;
+  width: 10.2%;
+}
+
+.edu-decor__tree--d3 {
+  left: 95.5%;
+  top: 41.5%;
+  width: 7.8%;
+}
+
+.edu-decor__tree--d4 {
+  left: 15.2%;
+  top: 87.5%;
+  width: 6.8%;
+}
+
+.edu-decor__tree--d5 {
+  left: 3.6%;
+  top: 26.5%;
+  width: 6.4%;
+}
+
+.edu-decor__tree--m1 {
+  left: 14%;
+  top: 8.0%;
+  width: 17.5%;
+}
+
+.edu-decor__tree--m2 {
+  left: 86%;
+  top: 8.8%;
+  width: 15.5%;
+}
+
+.edu-decor__tree--m3 {
+  left: 11%;
+  top: 93.2%;
+  width: 13.5%;
+}
+
+/* Ambient Water Splashes */
+.edu-decor__splash {
+  transform: translate(-50%, -50%);
+  animation: edu-splash-pulse 2.8s ease-in-out infinite;
+}
+
+.edu-decor__splash--d1 {
+  left: 13.6%;
+  top: 16.5%;
+  width: 5.5%;
+}
+
+.edu-decor__splash--d2 {
+  left: 84.8%;
+  top: 32.8%;
+  width: 4.8%;
+  animation-delay: -1.1s;
+}
+
+.edu-decor__splash--d3 {
+  left: 16.2%;
+  top: 62.0%;
+  width: 4.4%;
+  animation-delay: -2.0s;
+}
+
+.edu-decor__splash--m1 {
+  left: 50%;
+  top: 11.4%;
+  width: 15%;
+}
+
+/* Ambient Water Ripples */
+.edu-decor__ripple {
+  transform: translate(-50%, -50%);
+  opacity: 0.62;
+  animation: edu-ripple-breathe 4.2s ease-in-out infinite;
+}
+
+.edu-decor__ripple--d1 {
+  left: 51.0%;
+  top: 21.8%;
+  width: 7.4%;
+}
+
+.edu-decor__ripple--d2 {
+  left: 47.5%;
+  top: 48.2%;
+  width: 7.0%;
+  animation-delay: -2s;
+}
+
+.edu-decor__ripple--m1 {
+  left: 52%;
+  top: 31.8%;
+  width: 19%;
+}
+
+/* Rising Water Bubbles */
+.edu-decor__bubbles {
+  transform: translate(-50%, -50%);
+  opacity: 0.72;
+  animation: edu-bubbles-rise 4.6s ease-in-out infinite;
+}
+
+.edu-decor__bubbles--d1 {
+  left: 61.5%;
+  top: 22.8%;
+  width: 2.6%;
+}
+
+.edu-decor__bubbles--d2 {
+  left: 53.5%;
+  top: 47.5%;
+  width: 2.5%;
+  animation-delay: -1.6s;
+}
+
+.edu-decor__bubbles--d3 {
+  left: 48.5%;
+  top: 74.5%;
+  width: 2.6%;
+  animation-delay: -3.1s;
+}
+
+.edu-decor__bubbles--m1 {
+  left: 51%;
+  top: 52.2%;
+  width: 7.4%;
+}
+
+.edu-decor__bubbles--m2 {
+  left: 49%;
+  top: 71.8%;
+  width: 6.8%;
+  animation-delay: -2.1s;
+}
+
+/* Cached PixelSprite flowers, grass tufts & sapling spread across open ground */
+.edu-decor__flora {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 3px 4px rgba(38, 66, 26, 0.16));
+}
+
+.edu-decor__flora--1 {
+  left: 22.5%;
+  top: 8.5%;
+}
+
+.edu-decor__flora--2 {
+  left: 74.5%;
+  top: 12.2%;
+}
+
+.edu-decor__flora--3 {
+  left: 22.0%;
+  top: 36.8%;
+}
+
+.edu-decor__flora--4 {
+  left: 79.0%;
+  top: 63.5%;
+}
+
+.edu-decor__flora--5 {
+  left: 11.5%;
+  top: 63.0%;
+}
+
+.edu-decor__flora--6 {
+  left: 51.5%;
+  top: 90.5%;
+}
+
+.edu-decor__flora--7 {
+  left: 94.5%;
+  top: 23.5%;
+}
+
+.edu-decor__flora--8 {
+  left: 67.5%;
+  top: 31.0%;
+}
+
+/* Open right-meadow voxel blocks, floating leaves & milestone-base accents */
+.edu-decor__block {
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 8px 10px rgba(42, 58, 28, 0.18));
+}
+
+.edu-decor__block--grass-r {
+  left: 93.8%;
+  top: 72.5%;
+  width: 4.4%;
+}
+
+.edu-decor__flora--moss-r {
+  left: 88.2%;
+  top: 23.8%;
+}
+
+.edu-decor__flora--leaves-r {
+  left: 80.5%;
+  top: 10.5%;
+  opacity: 0.88;
+}
+
+.edu-decor__flora--particles-1 {
+  left: 71.5%;
+  top: 11.2%;
+  opacity: 0.7;
+}
+
+.edu-decor__flora--particles-2 {
+  left: 20.5%;
+  top: 86.5%;
+  opacity: 0.68;
+}
+
+.edu-decor__flora--sign-sd {
+  left: 44.5%;
+  top: 20.2%;
+}
+
+.edu-decor__flora--sign-uni {
+  left: 29.0%;
+  top: 93.5%;
+}
+
+.edu-decor__flora--m1 {
+  left: 16%;
+  top: 33%;
+}
+
+.edu-decor__flora--m2 {
+  left: 84%;
+  top: 52%;
+}
+
+.edu-decor__flora--m3 {
+  left: 86%;
+  top: 89%;
+}
+
+/* --------------------------------------------------------------------------
+   SWIMMING CHARACTERS LAYER (SD -> SMP -> SMA -> UNIVERSITY)
+   -------------------------------------------------------------------------- */
+.edu-river__characters {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.edu-char {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: var(--edu-char-w, 142px);
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
+}
+
+.edu-char:hover,
+.edu-char:focus-visible,
+.edu-char.is-active {
+  transform: translate(-50%, -54%) scale(1.1);
+  z-index: 6;
+  outline: none;
+}
+
+.edu-char:focus-visible .edu-char__img {
+  filter: drop-shadow(0 0 10px rgba(255, 241, 148, 0.95));
+}
+
+.edu-char.is-active .edu-char__img {
+  filter: drop-shadow(0 10px 14px rgba(13, 62, 118, 0.38))
+    drop-shadow(0 0 10px rgba(255, 244, 179, 0.85));
+}
+
+.edu-char__ripple {
+  position: absolute;
+  left: 50%;
+  top: 66%;
+  width: 96%;
+  height: auto;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  opacity: 0.72;
+  pointer-events: none;
+  animation: edu-ripple-breathe 3.6s ease-in-out infinite;
+}
+
+.edu-char:hover .edu-char__ripple,
+.edu-char.is-active .edu-char__ripple {
+  opacity: 0.98;
+}
+
+.edu-char__swim-wrap {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  animation: edu-swim-bob var(--edu-swim-dur, 3.2s) ease-in-out var(--edu-swim-delay, 0s) infinite;
+}
+
+.edu-char__swim-wrap.is-flipped {
+  animation-name: edu-swim-bob-flipped;
+}
+
+.edu-char__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 10px rgba(15, 62, 116, 0.32));
+  transition: filter 0.22s ease;
+}
+
+.edu-char__splash {
+  position: absolute;
+  z-index: 3;
+  left: 54%;
+  top: 64%;
+  width: 44%;
+  height: auto;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  opacity: 0.86;
+  pointer-events: none;
+  animation: edu-splash-pulse 2.6s ease-in-out var(--edu-swim-delay, 0s) infinite;
+}
+
+.edu-char__splash.is-flipped {
+  left: 46%;
+  transform: translate(-50%, -50%) scaleX(-1);
+}
+
+/* --------------------------------------------------------------------------
+   WOODEN SIGNPOST MILESTONES LAYER
+   -------------------------------------------------------------------------- */
+.edu-river__milestones {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.edu-milestone {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  pointer-events: auto;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+}
+
+.edu-milestone:hover,
+.edu-milestone:focus-visible,
+.edu-milestone.is-active {
+  transform: translate(-50%, -54%) scale(1.06);
+  z-index: 7;
+  outline: none;
+}
+
+.edu-milestone__board-wrap {
+  position: relative;
+  width: clamp(180px, 17.5vw, 226px);
+  aspect-ratio: 393 / 510;
+}
+
+.edu-milestone__sign-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgba(56, 36, 16, 0.22));
+  transition: filter 0.22s ease;
+}
+
+.edu-milestone:hover .edu-milestone__sign-img,
+.edu-milestone:focus-visible .edu-milestone__sign-img,
+.edu-milestone.is-active .edu-milestone__sign-img {
+  filter: drop-shadow(0 12px 16px rgba(56, 36, 16, 0.32))
+    drop-shadow(0 0 8px rgba(255, 229, 138, 0.72));
+}
+
+.edu-milestone__text {
+  position: absolute;
+  top: 25.5%;
+  left: 9.5%;
+  right: 16%;
+  bottom: 44.8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 2px 6px;
+  text-align: center;
+  transform: skewY(1.4deg);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.edu-milestone__stage {
+  font-family: var(--font-pixel);
+  font-size: clamp(7.2px, 0.66vw, 8.5px);
+  line-height: 1.22;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: #3a1a05;
+  text-shadow: 0 1px 0 rgba(255, 236, 198, 0.62);
+  max-width: 100%;
+}
+
+.edu-milestone__school {
+  font-family: var(--font-body);
+  font-size: clamp(11.5px, 1.1vw, 14px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #211003;
+  text-shadow: 0 1px 0 rgba(255, 234, 192, 0.56);
+  max-width: 100%;
+  word-break: break-word;
+}
+
+.edu-milestone__years {
+  font-family: var(--font-body);
+  font-size: clamp(9.5px, 0.88vw, 11px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #3e2008;
+  background: rgba(255, 239, 206, 0.44);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.edu-milestone__current-pill {
+  position: absolute;
+  top: 13.5%;
+  right: 13%;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--grass);
+  color: #ffffff;
+  border: 1.5px solid var(--grass-dark);
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 3px 6px rgba(32, 74, 18, 0.28);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   REUSABLE INTERACTIVE DETAIL PANEL (PORTAL z-index: 40)
+   -------------------------------------------------------------------------- */
+.edu-detail-panel {
+  position: fixed;
+  z-index: 40;
+  background: rgba(255, 252, 244, 0.97);
+  border: 2.5px solid #8a5b32;
+  border-radius: 14px;
+  box-shadow:
+    0 18px 40px rgba(45, 28, 12, 0.22),
+    inset 0 2px 0 rgba(255, 255, 255, 0.9);
+  padding: 16px 18px 15px;
+  color: var(--ink);
+  backdrop-filter: blur(8px);
+  animation: edu-panel-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.edu-detail-panel--desktop {
+  width: 330px;
+  max-width: calc(100vw - 32px);
+}
+
+.edu-detail-panel--mobile {
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.edu-detail-panel__leaf {
+  position: absolute;
+  top: -12px;
+  left: -10px;
+  width: 28px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.edu-detail-panel__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.edu-detail-panel__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.edu-detail-panel__step {
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  color: var(--wood);
+  background: rgba(244, 232, 206, 0.9);
+  border: 1px solid rgba(138, 91, 50, 0.28);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.edu-detail-panel__close {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--wood-dark);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+
+.edu-detail-panel__close:hover,
+.edu-detail-panel__close:focus-visible {
+  background: var(--grass-soft);
+  border-color: var(--grass-dark);
+  outline: none;
+}
+
+.edu-detail-panel__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.edu-detail-panel__avatar {
+  width: 62px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #b8e8ff 0%, #58b8f5 100%);
+  border: 1.5px solid rgba(29, 114, 184, 0.35);
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.edu-detail-panel__titles {
+  min-width: 0;
+}
+
+.edu-detail-panel__name {
+  margin: 0 0 3px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--wood-dark);
+}
+
+.edu-detail-panel__years {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--grass-dark);
+}
+
+.edu-detail-panel__meta {
+  border-top: 1px dashed rgba(138, 91, 50, 0.26);
+  padding-top: 9px;
+  display: grid;
+  gap: 4px;
+}
+
+.edu-detail-panel__level {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.edu-detail-panel__major {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--wood);
+}
+
+.edu-detail-panel__nav {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(138, 91, 50, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.edu-detail-panel__nav-btn {
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--wood-dark);
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.edu-detail-panel__nav-btn:hover:not(:disabled),
+.edu-detail-panel__nav-btn:focus-visible:not(:disabled) {
+  background: var(--grass-soft);
+  border-color: var(--grass-dark);
+  outline: none;
+}
+
+.edu-detail-panel__nav-btn:disabled {
+  opacity: 0.42;
+}
+
+.edu-detail-panel__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.edu-detail-panel__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: rgba(138, 91, 50, 0.26);
+}
+
+.edu-detail-panel__dot.is-active {
+  background: var(--grass);
+  width: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   KEYFRAMES (GPU TRANSFORM & OPACITY ONLY)
+   -------------------------------------------------------------------------- */
+@keyframes edu-river-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -128;
+  }
+}
+
+@keyframes edu-river-flow-slow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -184;
+  }
+}
+
+@keyframes edu-glint-pulse {
+  0%,
+  100% {
+    opacity: 0.24;
+  }
+  50% {
+    opacity: 0.56;
+  }
+}
+
+@keyframes edu-swim-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2.5deg);
+  }
+  35% {
+    transform: translate3d(4px, -5px, 0) rotate(2deg);
+  }
+  70% {
+    transform: translate3d(-2px, 3px, 0) rotate(-1deg);
+  }
+}
+
+@keyframes edu-swim-bob-flipped {
+  0%,
+  100% {
+    transform: scaleX(-1) translate3d(0, 0, 0) rotate(-2.5deg);
+  }
+  35% {
+    transform: scaleX(-1) translate3d(4px, -5px, 0) rotate(2deg);
+  }
+  70% {
+    transform: scaleX(-1) translate3d(-2px, 3px, 0) rotate(-1deg);
+  }
+}
+
+@keyframes edu-splash-pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    scale: 0.94;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.07;
+  }
+}
+
+@keyframes edu-ripple-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    scale: 0.92;
+  }
+  50% {
+    opacity: 0.85;
+    scale: 1.08;
+  }
+}
+
+@keyframes edu-bubbles-rise {
+  0% {
+    opacity: 0.25;
+    transform: translate(-50%, -40%);
+  }
+  50% {
+    opacity: 0.82;
+    transform: translate(-50%, -56%);
+  }
+  100% {
+    opacity: 0.25;
+    transform: translate(-50%, -66%);
+  }
+}
+
+@keyframes edu-boat-bob {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(-3deg);
+  }
+  50% {
+    transform: translate(-50%, -55%) rotate(3deg);
+  }
+}
+
+@keyframes edu-cloud-drift {
+  from {
+    transform: translate(-54%, -50%);
+  }
+  to {
+    transform: translate(-46%, -50%);
+  }
+}
+
+@keyframes edu-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS (1200, 1024, 960, 768, 640, 430, 390, 375, 320)
+   -------------------------------------------------------------------------- */
+
+/* Laptop / Compact Desktop (1024px - 1199px) */
+@media (max-width: 1199px) and (min-width: 768px) {
+  .edu-hero-scenery {
+    width: min(880px, 84vw);
+  }
+
+  .education-journey__world {
+    padding: 0 28px 0 46px;
+  }
+
+  .edu-river--desktop {
+    min-height: 500px;
+  }
+
+  .edu-char {
+    width: calc(var(--edu-char-w, 142px) * 0.82);
+  }
+
+  .edu-milestone__board-wrap {
+    width: clamp(152px, 18.5vw, 198px);
+  }
+}
+
+/* Tablet Portrait (768px - 960px) */
+@media (max-width: 960px) and (min-width: 768px) {
+  .edu-hero-scenery {
+    width: min(680px, 86vw);
+  }
+
+  .edu-hero-scenery__img {
+    opacity: 0.82;
+  }
+
+  .education-journey__head {
+    max-width: 440px;
+  }
+
+  .education-journey__world {
+    padding: 0 22px 0 44px;
+  }
+
+  .edu-river--desktop {
+    min-height: 440px;
+  }
+
+  .edu-char {
+    width: calc(var(--edu-char-w, 142px) * 0.68);
+  }
+
+  .edu-milestone__board-wrap {
+    width: 152px;
+  }
+
+  .edu-milestone__stage {
+    font-size: 6.8px;
+  }
+
+  .edu-milestone__school {
+    font-size: 10.5px;
+  }
+
+  .edu-milestone__years {
+    font-size: 8.8px;
+  }
+
+  .edu-decor__flora,
+  .edu-decor__tree--d5 {
+    display: none;
+  }
+}
+
+/* Mobile Portrait (<= 767px): Open Vertical S-Curve River + Soft Top Hero Horizon */
+@media (max-width: 767px) {
+  .education-journey {
+    padding-top: 56px;
+    padding-bottom: 52px;
+  }
+
+  .edu-hero-scenery {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 58%,
+      rgba(0, 0, 0, 0.35) 82%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 58%,
+      rgba(0, 0, 0, 0.35) 82%,
+      transparent 100%
+    );
+  }
+
+  .edu-hero-scenery__img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: left top;
+    transform: scaleX(-1);
+    opacity: 0.42;
+  }
+
+  .education-journey__head {
+    margin-left: 0;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .education-journey__head .mc-section__sub {
+    margin-left: 0;
+  }
+
+  .education-journey__world {
+    padding: 0 12px;
+  }
+
+  .edu-river-legend {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 8px;
+    margin: 10px 0 16px;
+  }
+
+  .edu-river-legend__hint {
+    font-size: 0.78rem;
+    line-height: 1.35;
+    padding: 4px 10px;
+  }
+
+  .edu-river-legend__pills {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .edu-river-legend__pill {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 6px 6px;
+    font-size: 9px;
+  }
+
+  .edu-char {
+    width: clamp(74px, 24vw, 102px);
+  }
+
+  .edu-milestone__board-wrap {
+    width: clamp(134px, 41vw, 184px);
+  }
+
+  .edu-milestone__text {
+    top: 25.5%;
+    left: 9%;
+    right: 15.5%;
+    bottom: 45%;
+    padding: 2px 4px;
+    gap: 1.5px;
+  }
+
+  .edu-milestone__stage {
+    font-size: clamp(6.5px, 1.9vw, 8px);
+    line-height: 1.15;
+  }
+
+  .edu-milestone__school {
+    font-size: clamp(9.5px, 2.9vw, 12.5px);
+    line-height: 1.12;
+  }
+
+  .edu-milestone__years {
+    font-size: clamp(8px, 2.2vw, 10px);
+    padding: 1px 4px;
+  }
+
+  .edu-milestone__current-pill {
+    top: 12.5%;
+    right: 12%;
+    font-size: 7px;
+    padding: 1.5px 5px;
+  }
+}
+
+/* Safe right gutter for Mobile Vertical Climbing Route (<= 640px) */
+@media (max-width: 640px) {
+  .education-journey__head {
+    padding-right: 22px;
+  }
+
+  .education-journey__world {
+    padding: 0 28px 0 10px;
+  }
+}
+
+/* Small Mobile (320px - 360px) */
+@media (max-width: 360px) {
+  .education-journey__world {
+    padding: 0 30px 0 8px;
+  }
+
+  .edu-char {
+    width: 72px;
+  }
+
+  .edu-milestone__board-wrap {
+    width: 124px;
+  }
+
+  .edu-milestone__stage {
+    font-size: 6px;
+  }
+
+  .edu-milestone__school {
+    font-size: 9px;
+  }
+
+  .edu-milestone__years {
+    font-size: 7.5px;
+  }
+
+  .edu-river__marker {
+    font-size: 8px;
+    padding: 3px 7px;
+  }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .edu-river__current--primary,
+  .edu-river__current--secondary,
+  .edu-river__current--foam,
+  .edu-river__glint--1,
+  .edu-river__glint--2,
+  .edu-river__glint--3,
+  .edu-char__swim-wrap,
+  .edu-char__ripple,
+  .edu-char__splash,
+  .edu-decor__splash,
+  .edu-decor__ripple,
+  .edu-decor__bubbles,
+  .edu-decor__boat,
+  .edu-decor__cloud {
+    animation: none !important;
+  }
+
+  .edu-char__swim-wrap.is-flipped {
+    transform: scaleX(-1);
+  }
+}

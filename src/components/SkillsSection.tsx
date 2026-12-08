@@ -4,6 +4,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { SKILL_GROUPS } from "../data/portfolio";
 import { SKILL_VISUAL_MAP } from "../utils/skillIcons";
 import MinecraftCornerDecoration from "./MinecraftCornerDecoration";
+import MinecraftSectionEnvironment from "./MinecraftSectionEnvironment";
 import SectionDecoration from "./SectionDecoration";
 
 type SlotVars = CSSProperties & Record<`--${string}`, string>;
@@ -50,6 +51,7 @@ export default function SkillsSection() {
     /* SKILLS — Minecraft Skill Inventory / Technology Collection */
     <section id="skills" className="mc-section mc-section--skills">
       <SectionDecoration section="skills" />
+      <MinecraftSectionEnvironment section="skills" />
 
       <div className="mc-container mc-section__content">
         <div className="mc-section__head">

@@ -10,6 +10,7 @@ import {
 } from "../data/portfolio";
 import AssetImage from "./AssetImage";
 import MinecraftCornerDecoration from "./MinecraftCornerDecoration";
+import MinecraftSectionEnvironment from "./MinecraftSectionEnvironment";
 import SectionDecoration from "./SectionDecoration";
 
 export default function CertificatesSection() {
@@ -38,6 +39,7 @@ export default function CertificatesSection() {
     /* CERTIFICATES — Zigzag LEFT decoration: hero-certificates.png (mirrored) */
     <section id="certificates" className="mc-section mc-section--certificates">
       <SectionDecoration section="certificates" />
+      <MinecraftSectionEnvironment section="certificates" />
 
       <div className="mc-container mc-section__content">
         <div className="mc-section__head mc-section__head--right mc-section__head--hero-band">
@@ -95,6 +97,30 @@ export default function CertificatesSection() {
                   mobileSize={16}
                   offsetX={-7}
                   offsetY={-9}
+                  hideOnMobile
+                />
+              )}
+              {index === 4 && (
+                <MinecraftCornerDecoration
+                  src={ASSETS.minecraft.fallingLeaves[6]}
+                  position="top-right"
+                  size={20}
+                  tabletSize={18}
+                  mobileSize={16}
+                  offsetX={-7}
+                  offsetY={-9}
+                  hideOnMobile
+                />
+              )}
+              {index === 6 && (
+                <MinecraftCornerDecoration
+                  src={ASSETS.minecraft.fallingLeaves[1]}
+                  position="bottom-left"
+                  size={22}
+                  tabletSize={18}
+                  mobileSize={16}
+                  offsetX={-8}
+                  offsetY={-8}
                   hideOnMobile
                 />
               )}

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import MinecraftCursor from "./components/MinecraftCursor";
 import { LanguageProvider } from "./context/LanguageContext";
 import AssetPreviewPage from "./pages/AssetPreviewPage";
 import PortfolioPage from "./pages/PortfolioPage";
@@ -33,6 +34,7 @@ export default function App() {
 
   return (
     <LanguageProvider>
+      <MinecraftCursor />
       {isAssetPreview ? (
         <AssetPreviewPage onNavigate={navigate} />
       ) : (

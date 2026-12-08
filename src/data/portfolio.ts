@@ -60,7 +60,8 @@ export type ActivityItem = {
 
 export const PROFILE_INFO = {
   name: "Imam Mahatir Hasibuan",
-  shortName: "Imam.dev",
+  brandName: "IMAM MAHATIR HASIBUAN",
+  siteTitle: "Imam Mahatir Hasibuan | Personal Portfolio",
   university: "Binus University",
   gpa: "3.04",
   location: "Indonesia",

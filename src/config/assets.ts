@@ -37,6 +37,33 @@ export const ASSETS = {
       startHeaven: "/assets/minecraft/start-heaven.png",
       finishHell: "/assets/minecraft/finish-hell.png",
     },
+    cursors: {
+      default: "/assets/minecraft/cursors/cursor-default-mirrored.png",
+      pointer: "/assets/minecraft/cursors/cursor-pointer.png",
+      grab: "/assets/minecraft/cursors/cursor-grab.png",
+      grabbing: "/assets/minecraft/cursors/cursor-grabbing.png",
+    },
+  },
+  education: {
+    heroBg: "/assets/hero/hero-education.jpg",
+    characters: {
+      sd: "/assets/minecraft/character-sd.png",
+      smp: "/assets/minecraft/character-smp.png",
+      sma: "/assets/minecraft/character-sma.png",
+      university: "/assets/minecraft/character-university.png",
+    },
+    waterSplash: "/assets/minecraft/water-splash.png",
+    waterRipple: "/assets/minecraft/water-ripple.png",
+    waterBubbles: "/assets/minecraft/water-bubbles.png",
+    woodenSign: "/assets/minecraft/wooden-sign-milestone.png",
+    waterfallSource: "/assets/minecraft/waterfall-source.png",
+    milestoneDock: "/assets/minecraft/milestone-dock.png",
+    riverStonesLilypad: "/assets/minecraft/river-stones-lilypad.png",
+    voxelOakSingle: "/assets/minecraft/voxel-oak-single.png",
+    boat: "/assets/minecraft/boat.png",
+  },
+  experience: {
+    journalCoverFront: "/assets/minecraft/journal-cover-front.png",
   },
   lanyard: {
     strap: "/assets/lanyard/lanyard-strap.png",

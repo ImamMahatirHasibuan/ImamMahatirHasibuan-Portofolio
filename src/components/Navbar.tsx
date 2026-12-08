@@ -11,7 +11,7 @@ const NAV_ITEMS = [
   { href: "#about", label: { en: "About", id: "Tentang" } },
   { href: "#education", label: { en: "Education", id: "Pendidikan" } },
   { href: "#skills", label: { en: "Skills", id: "Keahlian" } },
-  { href: "#activities", label: { en: "Activities", id: "Aktivitas" } },
+  { href: "#activities", label: { en: "Experience", id: "Pengalaman" } },
   { href: "#projects", label: { en: "Projects", id: "Proyek" } },
   { href: "#certificates", label: { en: "Certificates", id: "Sertifikat" } },
   { href: "#contact", label: { en: "Contact", id: "Kontak" } },
@@ -28,7 +28,7 @@ export default function Navbar({ onNavigate }: Props) {
       <div className="mc-container mc-nav__inner">
         <a href="#top" className="mc-nav__brand" onClick={handleLinkClick}>
           <VoxelBrandMark size={28} className="mc-nav__block" />
-          <span className="mc-nav__title">{PROFILE_INFO.shortName}</span>
+          <span className="mc-nav__title">{PROFILE_INFO.brandName}</span>
         </a>
 
         <nav className={`mc-nav__links${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
